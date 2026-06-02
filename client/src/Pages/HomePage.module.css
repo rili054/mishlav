@@ -1,0 +1,14 @@
+.page { min-height: 100vh; display: flex; flex-direction: column; }
+.main { flex: 1; }
+.hero {
+  background: linear-gradient(135deg, #1e3a5f, #2563eb);
+  color: #fff; text-align: center;
+  padding: 5rem 2rem;
+}
+.hero h1 { font-size: 2.5rem; margin-bottom: 1rem; }
+.hero p { font-size: 1.2rem; margin-bottom: 2rem; opacity: 0.9; }
+.heroActions { display: flex; gap: 1rem; justify-content: center; }
+.heroActions .btn-ghost { color: #fff; border-color: #fff; }
+.section { max-width: 800px; margin: 3rem auto; padding: 0 1rem; }
+.section h2 { font-size: 1.75rem; color: #1e3a5f; margin-bottom: 1rem; }
+.section p { color: #4b5563; line-height: 1.7; margin-bottom: 1.5rem; }

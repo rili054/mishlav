@@ -1,0 +1,15 @@
+{
+  "users": [
+    {
+      "id": "1",
+      "name": "מנהל ראשי",
+      "email": "admin@guardian.org",
+      "password": "$2b$10$QzEgXuicUhBMNoMrtHhbC.hMCCGsqmDW9lKt71BNC3kKcbr24UNWa",
+      "role": "admin"
+    }
+  ],
+  "wards": [],
+  "visits": [],
+  "receipts": [],
+  "documents": []
+}
