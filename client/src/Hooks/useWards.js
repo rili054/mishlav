@@ -10,17 +10,17 @@ export function useWards() {
 
   const add = async (data) => {
     try { return await ctx.addWard(data) }
-    catch { showToast('שגיאה בהוספת אשל"ת', 'error') }
+    catch { showToast('שגיאה בהוספת אשל"א', 'error') }
   }
 
   const update = async (id, data) => {
     try { return await ctx.updateWard(id, data) }
-    catch { showToast('שגיאה בעדכון אשל"ת', 'error') }
+    catch { showToast('שגיאה בעדכון אשל"א', 'error') }
   }
 
   const remove = async (id) => {
     try { await ctx.deleteWard(id) }
-    catch { showToast('שגיאה במחיקת אשל"ת', 'error') }
+    catch { showToast('שגיאה במחיקת אשל"א', 'error') }
   }
 
   return { wards: ctx.wards, add, update, remove }

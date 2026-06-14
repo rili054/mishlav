@@ -23,7 +23,7 @@ export default function WardProfilePage() {
   const handleSave = async () => {
     try {
       await update(id, ward)
-      showToast('אשל"ת עודכן בהצלחה')
+      showToast('אשל"א עודכן בהצלחה')
     } catch {
       showToast('שגיאה בשמירה', 'error')
     }

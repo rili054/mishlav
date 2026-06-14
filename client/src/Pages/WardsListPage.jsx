@@ -15,14 +15,14 @@ export default function WardsListPage() {
   const { query, setQuery, filtered } = useSearch(wards, ['firstName', 'lastName', 'idNumber'])
   const [confirmId, setConfirmId] = useState(null)
   const [showAdd, setShowAdd] = useState(false)
-  const [newWard, setNewWard] = useState({ firstName: '', lastName: '', idNumber: '' })
+  const [newWard, setNewWard] = useState({ firstName: '', lastName: '', idAshla: '' })
   const loading = !wards
 
   const handleAdd = async (e) => {
     e.preventDefault()
     await add(newWard)
     setShowAdd(false)
-    setNewWard({ firstName: '', lastName: '', idNumber: '' })
+    setNewWard({ firstName: '', lastName: '', idAshla: '' })
   }
 
   if (!wards) return <LoadingSpinner />
@@ -33,7 +33,7 @@ export default function WardsListPage() {
         <h1>רשימת אשל"ות</h1>
         <div className={styles.right}>
           <SearchBar value={query} onChange={setQuery} placeholder="חיפוש לפי שם / ת.ז." />
-          {isAdmin && <button className="btn-primary" onClick={() => setShowAdd(true)}>+ הוסף אשל"ת</button>}
+          {isAdmin && <button className="btn-primary" onClick={() => setShowAdd(true)}>+ הוסף אשל"א</button>}
         </div>
       </div>
 
@@ -59,16 +59,16 @@ export default function WardsListPage() {
 
       {confirmId && (
         <ConfirmDialog
-          message={'האם למחוק אשל"ת זה?'}
+          message={'האם למחוק אשל"א זה?'}
           onConfirm={() => { remove(confirmId); setConfirmId(null) }}
           onCancel={() => setConfirmId(null)}
         />
       )}
 
       {showAdd && (
-        <GenericModal title='הוספת אשל"ת' onClose={() => setShowAdd(false)}>
+        <GenericModal title='הוספת אשל"א' onClose={() => setShowAdd(false)}>
           <form onSubmit={handleAdd}>
-            {[['firstName', 'שם פרטי'], ['lastName', 'שם משפחה'], ['idNumber', 'ת.ז.']].map(([key, label]) => (
+            {[['firstName', 'שם פרטי'], ['lastName', 'שם משפחה'], ['idAshla', 'ת.ז.']].map(([key, label]) => (
               <div className="form-group" key={key}>
                 <label>{label}</label>
                 <input type="text" value={newWard[key]} onChange={e => setNewWard(p => ({ ...p, [key]: e.target.value }))} required />

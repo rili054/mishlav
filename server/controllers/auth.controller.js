@@ -9,9 +9,8 @@ const login = async (req, res, next) => {
     const { email, password } = req.body
     console.log('[auth] login attempt for', email)
     const [[user]] = await pool.query(
-      `SELECT u.*, COALESCE(p.password, pt.hash_password) AS hash
+      `SELECT u.*, pt.hash_password AS hash
        FROM users u
-       LEFT JOIN user_passwords p ON u.id = p.user_id
        LEFT JOIN password_table pt ON u.id = pt.user_id
        WHERE u.email = ?`,
       [email]

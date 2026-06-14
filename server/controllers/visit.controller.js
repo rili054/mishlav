@@ -3,13 +3,13 @@ const pool = require('../config/db.config')
 const getByWard = async (req, res, next) => {
   try {
     const [visits] = await pool.query(
-      'SELECT * FROM visits WHERE ward_id = ? ORDER BY date DESC',
+      'SELECT * FROM visits WHERE wardId = ? ORDER BY date DESC',
       [req.query.wardId]
     )
     res.json(visits.map(v => ({
-      id: v.id, wardId: v.ward_id, controllerId: v.controller_id,
-      controllerName: v.controller_name, date: v.date,
-      notes: v.notes, receiptUrl: v.receipt_url, createdAt: v.created_at
+      wardId: v.wardId, controllerId: v.controllerId,
+      controllerName: v.controllerName, date: v.date,
+      notes: v.notes, receiptUrl: v.receiptUrl, createdAt: v.createdAt
     })))
   } catch (err) { next(err) }
 }
@@ -17,15 +17,16 @@ const getByWard = async (req, res, next) => {
 const create = async (req, res, next) => {
   try {
     const receiptUrl = req.file ? `/uploads/receipts/${req.file.filename}` : null
-    const [result] = await pool.query(
-      'INSERT INTO visits (ward_id, controller_id, controller_name, date, notes, receipt_url) VALUES (?, ?, ?, ?, ?, ?)',
+    await pool.query(
+      'INSERT INTO visits (wardId, controllerId, controllerName, date, notes, receiptUrl) VALUES (?, ?, ?, ?, ?, ?)',
       [req.body.wardId, req.user.id, req.user.name, req.body.date, req.body.notes, receiptUrl]
     )
-    const [[visit]] = await pool.query('SELECT * FROM visits WHERE id = ?', [result.insertId])
+    const [[visit]] = await pool.query('SELECT * FROM visits WHERE wardId = ? AND controllerId = ? AND date = ?', 
+      [req.body.wardId, req.user.id, req.body.date])
     res.status(201).json({
-      id: visit.id, wardId: visit.ward_id, controllerId: visit.controller_id,
-      controllerName: visit.controller_name, date: visit.date,
-      notes: visit.notes, receiptUrl: visit.receipt_url, createdAt: visit.created_at
+      wardId: visit.wardId, controllerId: visit.controllerId,
+      controllerName: visit.controllerName, date: visit.date,
+      notes: visit.notes, receiptUrl: visit.receiptUrl, createdAt: visit.createdAt
     })
   } catch (err) { next(err) }
 }

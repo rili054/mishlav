@@ -13,7 +13,7 @@ async function run() {
   })
 
   const dbName = process.env.DB_NAME || 'mishlav'
- // await conn.query(`CREATE DATABASE IF NOT EXISTS \`${dbName}\` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci`)
+  await conn.query(`CREATE DATABASE IF NOT EXISTS \`${dbName}\` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci`)
   await conn.query(`USE \`${dbName}\``)
 
   const sql = fs.readFileSync(path.join(__dirname, 'db/db.sql'), 'utf-8')
@@ -22,27 +22,28 @@ async function run() {
 
   // Ensure important id columns use AUTO_INCREMENT in case the table existed
   try {
-    await conn.query("ALTER TABLE users MODIFY id INT NOT NULL AUTO_INCREMENT PRIMARY KEY")
-    console.log('🔧 users.id set to AUTO_INCREMENT')
+    await conn.query("ALTER TABLE mishlav.users MODIFY id INT NOT NULL AUTO_INCREMENT PRIMARY KEY")
+    console.log('🔧 mishlav.users.id set to AUTO_INCREMENT')
   } catch (err) {
     // ignore if alter not possible
   }
   try {
-    await conn.query("ALTER TABLE user_passwords MODIFY id INT NOT NULL AUTO_INCREMENT PRIMARY KEY")
-    console.log('🔧 user_passwords.id set to AUTO_INCREMENT')
+    await conn.query("ALTER TABLE mishlav.user_passwords MODIFY id INT NOT NULL AUTO_INCREMENT PRIMARY KEY")
+    console.log('🔧 mishlav.user_passwords.id set to AUTO_INCREMENT')
   } catch (err) {
     // ignore if alter not possible
   }
 
   const hash = await bcrypt.hash('mishlav580757037', 10)
   await conn.query(
-    `INSERT INTO users (name, email, role) VALUES (?, ?, 'admin')
-     ON DUPLICATE KEY UPDATE id=id`,
+    `INSERT INTO mishlav.users (name, email, role) VALUES (?, ?, 'admin')
+     ON DUPLICATE KEY UPDATE name=VALUES(name)`,
     ['מנהל ראשי', 'mishlav866@gmail.com']
   )
-  const [[admin]] = await conn.query('SELECT id FROM users WHERE email = ?', ['mishlav866@gmail.com'])
+  const [[admin]] = await conn.query('SELECT id FROM mishlav.users WHERE email = ?', ['mishlav866@gmail.com'])
+  if (!admin) throw new Error('המשתמש לא נוצר - בדוק שהטבלה users קיימת ומוגדרת נכון')
   await conn.query(
-    `INSERT INTO password_table (user_id, hash_password) VALUES (?, ?)
+    `INSERT INTO mishlav.password_table (user_id, hash_password) VALUES (?, ?)
      ON DUPLICATE KEY UPDATE hash_password=VALUES(hash_password)`,
     [admin.id, hash]
   )

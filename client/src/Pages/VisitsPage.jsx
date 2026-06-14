@@ -16,7 +16,7 @@ export default function VisitsPage() {
       <div className={styles.toolbar}>
         <h1>ביקורים</h1>
         <select value={selectedWardId} onChange={e => setSelectedWardId(e.target.value)} style={{ maxWidth: 250 }}>
-          <option value="">בחר אשל"ת</option>
+          <option value="">בחר אשל"א</option>
           {wards.map(w => <option key={w.id} value={w.id}>{w.firstName} {w.lastName}</option>)}
         </select>
         {selectedWardId && (
