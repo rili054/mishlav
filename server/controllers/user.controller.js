@@ -1,10 +1,9 @@
 const bcrypt = require('bcrypt')
-const { readDB, writeDB } = require('../config/db.config')
-const { v4: uuid } = require('uuid')
+const pool = require('../config/db.config')
 
-const getAll = (req, res, next) => {
+const getAll = async (req, res, next) => {
   try {
-    const users = readDB().users.map(({ password: _, ...u }) => u)
+    const [users] = await pool.query('SELECT id, name, email, role, created_at FROM users')
     res.json(users)
   } catch (err) { next(err) }
 }
@@ -12,24 +11,22 @@ const getAll = (req, res, next) => {
 const create = async (req, res, next) => {
   try {
     const { name, email, password, role } = req.body
-    const db = readDB()
-    if (db.users.find(u => u.email === email)) {
-      return res.status(409).json({ message: 'אימייל כבר קיים' })
-    }
+    const [[exists]] = await pool.query('SELECT id FROM users WHERE email = ?', [email])
+    if (exists) return res.status(409).json({ message: 'אימייל כבר קיים' })
+    const [result] = await pool.query(
+      `INSERT INTO users (name, email, role) VALUES (?, ?, ?)`,
+      [name, email, role || 'controller']
+    )
     const hashed = await bcrypt.hash(password, 10)
-    const user = { id: uuid(), name, email, password: hashed, role: role || 'controller' }
-    db.users.push(user)
-    writeDB(db)
-    const { password: _, ...safe } = user
-    res.status(201).json(safe)
+    await pool.query('INSERT INTO user_passwords (user_id, password) VALUES (?, ?)', [result.insertId, hashed])
+    const [[user]] = await pool.query('SELECT id, name, email, role FROM users WHERE id = ?', [result.insertId])
+    res.status(201).json(user)
   } catch (err) { next(err) }
 }
 
-const remove = (req, res, next) => {
+const remove = async (req, res, next) => {
   try {
-    const db = readDB()
-    db.users = db.users.filter(u => u.id !== req.params.id)
-    writeDB(db)
+    await pool.query('DELETE FROM users WHERE id = ?', [req.params.id])
     res.json({ message: 'משתמש נמחק' })
   } catch (err) { next(err) }
 }

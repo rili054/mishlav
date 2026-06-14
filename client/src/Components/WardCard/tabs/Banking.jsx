@@ -1,7 +1,8 @@
 export default function Banking({ ward, onChange }) {
   const fields = [
     ['bankName', 'שם בנק'], ['branchNumber', 'מספר סניף'], ['accountNumber', 'מספר חשבון'],
-    ['accountOwner', 'שם בעל החשבון'], ['iban', 'IBAN'], ['notes', 'הערות', 'textarea']
+    ['accountOwner', 'שם בעל החשבון'], ['iban', 'IBAN'],
+    ['balanceDayAppointment', 'יתרה ביום המינוי'], ['bankNotes', 'הערות', 'textarea']
   ]
   return (
     <div className="tab-grid">

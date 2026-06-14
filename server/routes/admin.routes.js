@@ -1,22 +1,17 @@
 const router = require('express').Router()
 const auth = require('../middleware/auth.middleware')
 const admin = require('../middleware/role.middleware')
-const { readDB } = require('../config/db.config')
+const pool = require('../config/db.config')
 
-router.get('/stats', auth, admin, (req, res, next) => {
+router.get('/stats', auth, admin, async (req, res, next) => {
   try {
-    const db = readDB()
-    const now = new Date()
-    const visitsThisMonth = db.visits.filter(v => {
-      const d = new Date(v.createdAt)
-      return d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear()
-    }).length
-    res.json({
-      wardsCount: db.wards.length,
-      controllersCount: db.users.filter(u => u.role === 'controller').length,
-      visitsThisMonth,
-      receiptsCount: db.visits.filter(v => v.receiptUrl).length
-    })
+    const [[{ wardsCount }]]       = await pool.query('SELECT COUNT(*) AS wardsCount FROM wards_base')
+    const [[{ controllersCount }]] = await pool.query("SELECT COUNT(*) AS controllersCount FROM users WHERE role = 'controller'")
+    const [[{ visitsThisMonth }]]  = await pool.query(
+      'SELECT COUNT(*) AS visitsThisMonth FROM visits WHERE MONTH(created_at) = MONTH(NOW()) AND YEAR(created_at) = YEAR(NOW())'
+    )
+    const [[{ receiptsCount }]]    = await pool.query('SELECT COUNT(*) AS receiptsCount FROM visits WHERE receipt_url IS NOT NULL')
+    res.json({ wardsCount, controllersCount, visitsThisMonth, receiptsCount })
   } catch (err) { next(err) }
 })
 

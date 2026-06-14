@@ -1,10 +1,12 @@
 export default function Guardian({ ward, onChange }) {
   const fields = [
-    ['guardianName', 'שם האפוטרופוס'], ['guardianId', 'ת.ז. אפוטרופוס'],
-    ['guardianPhone', 'טלפון'], ['guardianEmail', 'אימייל'],
-    ['guardianType', 'סוג אפוטרופסות', 'select', ['גוף', 'רכוש', 'גוף ורכוש']],
-    ['appointmentDate', 'תאריך מינוי', 'date'], ['courtName', 'שם בית משפט'],
-    ['caseNumber', 'מספר תיק']
+    ['typeOrdain', 'סוג אפוטרופסות', 'select', ['גוף', 'רכוש', 'גוף ורכוש']],
+    ['ordainDate', 'תאריך מינוי', 'date'],
+    ['isTemporary', 'זמני', 'select', ['true', 'false']],
+    ['inspector', 'מפקח'],
+    ['attorney', 'עורך דין'],
+    ['courtCase', 'מספר תיק'],
+    ['courtName', 'שם בית משפט'],
   ]
   return (
     <div className="tab-grid">
@@ -12,7 +14,7 @@ export default function Guardian({ ward, onChange }) {
         <div className="form-group" key={key}>
           <label>{label}</label>
           {type === 'select' ? (
-            <select name={key} value={ward[key] || ''} onChange={onChange}>
+            <select name={key} value={ward[key] ?? ''} onChange={onChange}>
               <option value="">בחר</option>
               {options.map(o => <option key={o} value={o}>{o}</option>)}
             </select>

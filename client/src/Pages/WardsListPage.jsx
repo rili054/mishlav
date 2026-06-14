@@ -16,6 +16,7 @@ export default function WardsListPage() {
   const [confirmId, setConfirmId] = useState(null)
   const [showAdd, setShowAdd] = useState(false)
   const [newWard, setNewWard] = useState({ firstName: '', lastName: '', idNumber: '' })
+  const loading = !wards
 
   const handleAdd = async (e) => {
     e.preventDefault()

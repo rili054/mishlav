@@ -1,8 +1,8 @@
 export default function Residence({ ward, onChange }) {
   const fields = [
-    ['city', 'עיר'], ['street', 'רחוב'], ['houseNumber', 'מספר בית'],
-    ['apartment', 'דירה'], ['zip', 'מיקוד'], ['residenceType', 'סוג מגורים', 'select',
-      ['דירה פרטית', 'בית אבות', 'דיור מוגן', 'אשפוז', 'אחר']]
+    ['typeResidence', 'סוג מגורים', 'select', ['דירה פרטית', 'בית אבות', 'דיור מוגן', 'אשפוז', 'אחר']],
+    ['nameInstitution', 'שם המוסד'], ['city', 'עיר'], ['street', 'רחוב'],
+    ['houseNumber', 'מספר בית'], ['apartment', 'דירה'], ['zip', 'מיקוד'], ['address', 'כתובת מלאה']
   ]
   return (
     <div className="tab-grid">

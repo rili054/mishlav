@@ -1,14 +1,12 @@
-const fs = require('fs')
-const path = require('path')
+const mysql = require('mysql2/promise')
 
-const DB_PATH = path.join(__dirname, '../db/db.json')
+const pool = mysql.createPool({
+  host:     process.env.DB_HOST     || 'localhost',
+  user:     process.env.DB_USER     || 'root',
+  password: process.env.DB_PASSWORD || '',
+  database: process.env.DB_NAME     || 'guardianship_db',
+  waitForConnections: true,
+  connectionLimit: 10
+})
 
-function readDB() {
-  return JSON.parse(fs.readFileSync(DB_PATH, 'utf-8'))
-}
-
-function writeDB(data) {
-  fs.writeFileSync(DB_PATH, JSON.stringify(data, null, 2))
-}
-
-module.exports = { readDB, writeDB }
+module.exports = pool
