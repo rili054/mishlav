@@ -1,8 +1,8 @@
-require('dotenv').config()
+const path = require('path')
+require('dotenv').config({ path: path.join(__dirname, '.env') })
 const mysql = require('mysql2/promise')
 const bcrypt = require('bcrypt')
 const fs = require('fs')
-const path = require('path')
 
 async function run() {
   const conn = await mysql.createConnection({
@@ -12,28 +12,44 @@ async function run() {
     multipleStatements: true
   })
 
+  const dbName = process.env.DB_NAME || 'mishlav'
+ // await conn.query(`CREATE DATABASE IF NOT EXISTS \`${dbName}\` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci`)
+  await conn.query(`USE \`${dbName}\``)
+
   const sql = fs.readFileSync(path.join(__dirname, 'db/db.sql'), 'utf-8')
   await conn.query(sql)
   console.log('✅ Schema נוצר')
 
-  await conn.query('USE guardianship_db')
+  // Ensure important id columns use AUTO_INCREMENT in case the table existed
+  try {
+    await conn.query("ALTER TABLE users MODIFY id INT NOT NULL AUTO_INCREMENT PRIMARY KEY")
+    console.log('🔧 users.id set to AUTO_INCREMENT')
+  } catch (err) {
+    // ignore if alter not possible
+  }
+  try {
+    await conn.query("ALTER TABLE user_passwords MODIFY id INT NOT NULL AUTO_INCREMENT PRIMARY KEY")
+    console.log('🔧 user_passwords.id set to AUTO_INCREMENT')
+  } catch (err) {
+    // ignore if alter not possible
+  }
 
-  const hash = await bcrypt.hash('Admin1234', 10)
+  const hash = await bcrypt.hash('mishlav580757037', 10)
   await conn.query(
     `INSERT INTO users (name, email, role) VALUES (?, ?, 'admin')
      ON DUPLICATE KEY UPDATE id=id`,
-    ['מנהל ראשי', 'admin@guardian.org']
+    ['מנהל ראשי', 'mishlav866@gmail.com']
   )
-  const [[admin]] = await conn.query('SELECT id FROM users WHERE email = ?', ['admin@guardian.org'])
+  const [[admin]] = await conn.query('SELECT id FROM users WHERE email = ?', ['mishlav866@gmail.com'])
   await conn.query(
-    `INSERT INTO user_passwords (user_id, password) VALUES (?, ?)
-     ON DUPLICATE KEY UPDATE password=VALUES(password)`,
+    `INSERT INTO password_table (user_id, hash_password) VALUES (?, ?)
+     ON DUPLICATE KEY UPDATE hash_password=VALUES(hash_password)`,
     [admin.id, hash]
   )
 
   console.log('✅ Admin נוצר!')
-  console.log('📧 אימייל: admin@guardian.org')
-  console.log('🔑 סיסמה: Admin1234')
+  console.log('📧 אימייל: mishlav866@gmail.com')
+  console.log('🔑 סיסמה: mishlav580757037')
   await conn.end()
 }
 

@@ -8,6 +8,8 @@ const getAll = async (req, res, next) => {
   } catch (err) { next(err) }
 }
 
+
+
 const create = async (req, res, next) => {
   try {
     const { name, email, password, role } = req.body
@@ -18,7 +20,7 @@ const create = async (req, res, next) => {
       [name, email, role || 'controller']
     )
     const hashed = await bcrypt.hash(password, 10)
-    await pool.query('INSERT INTO user_passwords (user_id, password) VALUES (?, ?)', [result.insertId, hashed])
+    await pool.query('INSERT INTO password_table (user_id, hash_password) VALUES (?, ?)', [result.insertId, hashed])
     const [[user]] = await pool.query('SELECT id, name, email, role FROM users WHERE id = ?', [result.insertId])
     res.status(201).json(user)
   } catch (err) { next(err) }
