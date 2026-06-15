@@ -5,10 +5,19 @@ const WardContext = createContext()
 
 export function WardProvider({ children }) {
   const [wards, setWards] = useState([])
+  const [loaded, setLoaded] = useState(false)
 
   const fetchWards = useCallback(async () => {
+    if (loaded) return // לא טוען שוב אם כבר נטען
     const { data } = await axios.get('/api/wards')
     setWards(data)
+    setLoaded(true)
+  }, [loaded])
+
+  const refetchWards = useCallback(async () => {
+    const { data } = await axios.get('/api/wards')
+    setWards(data)
+    setLoaded(true)
   }, [])
 
   const addWard = async (wardData) => {
@@ -29,7 +38,7 @@ export function WardProvider({ children }) {
   }
 
   return (
-    <WardContext.Provider value={{ wards, fetchWards, addWard, updateWard, deleteWard }}>
+    <WardContext.Provider value={{ wards, fetchWards, refetchWards, addWard, updateWard, deleteWard }}>
       {children}
     </WardContext.Provider>
   )

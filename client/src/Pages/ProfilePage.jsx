@@ -5,7 +5,7 @@ import axios from 'axios'
 import styles from './LoginPage.module.css'
 
 export default function ProfilePage() {
-  const { user, refreshUser } = useAuth()
+  const { user, updateUser } = useAuth()
   const { showToast } = useToast()
   const [form, setForm] = useState({
     name: user?.name || '',
@@ -38,8 +38,8 @@ export default function ProfilePage() {
         payload.newPassword = form.newPassword
       }
 
-      await axios.put('/api/users/profile', payload)
-      await refreshUser()
+      const { data } = await axios.put('/api/users/profile', payload)
+      updateUser(data)
       showToast('הפרטים עודכנו בהצלחה')
       setForm(prev => ({ ...prev, currentPassword: '', newPassword: '', confirmPassword: '' }))
     } catch (err) {

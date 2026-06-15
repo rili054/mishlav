@@ -3,10 +3,17 @@ import axios from 'axios'
 
 export function useUsers() {
   const [users, setUsers] = useState([])
+  const [loaded, setLoaded] = useState(false)
 
   useEffect(() => {
-    axios.get('/api/users').then(r => setUsers(r.data))
-  }, [])
+    if (loaded) return
+    axios.get('/api/users')
+      .then(r => {
+        setUsers(r.data)
+        setLoaded(true)
+      })
+      .catch(() => {})
+  }, [loaded])
 
   const addUser = async (userData) => {
     const { data } = await axios.post('/api/users', userData)
