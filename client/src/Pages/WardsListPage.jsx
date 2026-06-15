@@ -14,6 +14,7 @@ export default function WardsListPage() {
   const { isAdmin } = useAuth()
   const { query, setQuery, filtered } = useSearch(wards, ['firstName', 'lastName', 'idNumber'])
   const [confirmId, setConfirmId] = useState(null)
+  const [confirmWard, setConfirmWard] = useState(null)
   const [showAdd, setShowAdd] = useState(false)
   const [newWard, setNewWard] = useState({ firstName: '', lastName: '', idAshla: '' })
   const loading = !wards
@@ -50,18 +51,18 @@ export default function WardsListPage() {
               <td>{ward.controllerName || '—'}</td>
               <td>
                 <Link to={`/wards/${ward.id}`}><button className="btn-ghost" style={{ marginLeft: '0.5rem' }}>✏️</button></Link>
-                {isAdmin && <button className="btn-danger" onClick={() => setConfirmId(ward.id)}>🗑️</button>}
+                {isAdmin && <button className="btn-danger" onClick={() => { setConfirmId(ward.id); setConfirmWard(ward) }}>🗑️</button>}
               </td>
             </tr>
           ))}
         </tbody>
       </table>
 
-      {confirmId && (
+      {confirmId && confirmWard && (
         <ConfirmDialog
-          message={'האם למחוק אשל"א זה?'}
-          onConfirm={() => { remove(confirmId); setConfirmId(null) }}
-          onCancel={() => setConfirmId(null)}
+          message={`האם למחוק את ${confirmWard.firstName} ${confirmWard.lastName}?`}
+          onConfirm={() => { remove(confirmId); setConfirmId(null); setConfirmWard(null) }}
+          onCancel={() => { setConfirmId(null); setConfirmWard(null) }}
         />
       )}
 

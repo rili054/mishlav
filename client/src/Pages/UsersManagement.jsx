@@ -8,6 +8,7 @@ import styles from './UsersManagement.module.css'
 export default function UsersManagement() {
   const { users, deleteUser } = useUsers()
   const [confirmId, setConfirmId] = useState(null)
+  const [confirmUser, setConfirmUser] = useState(null)
   const [showAdd, setShowAdd] = useState(false)
 
   return (
@@ -28,18 +29,18 @@ export default function UsersManagement() {
               <td>{u.email}</td>
               <td>{u.role === 'admin' ? '🔑 מנהל' : '🕵️ בקר'}</td>
               <td>
-                <button className="btn-danger" onClick={() => setConfirmId(u.id)}>מחק</button>
+                <button className="btn-danger" onClick={() => { setConfirmId(u.id); setConfirmUser(u) }}>מחק</button>
               </td>
             </tr>
           ))}
         </tbody>
       </table>
 
-      {confirmId && (
+      {confirmId && confirmUser && (
         <ConfirmDialog
-          message="האם למחוק משתמש זה?"
-          onConfirm={() => { deleteUser(confirmId); setConfirmId(null) }}
-          onCancel={() => setConfirmId(null)}
+          message={`האם למחוק את ${confirmUser.name}?`}
+          onConfirm={() => { deleteUser(confirmId); setConfirmId(null); setConfirmUser(null) }}
+          onCancel={() => { setConfirmId(null); setConfirmUser(null) }}
         />
       )}
 

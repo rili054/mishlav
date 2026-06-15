@@ -2,7 +2,7 @@ import { useUser } from '../Context/UserContext'
 import { useToast } from '../Context/ToastContext'
 
 export function useAuth() {
-  const { user, loading, login, logout } = useUser()
+  const { user, loading, login, logout, refreshUser } = useUser()
   const { showToast } = useToast()
 
   const handleLogin = async (email, password) => {
@@ -16,5 +16,5 @@ export function useAuth() {
     }
   }
 
-  return { user, loading, handleLogin, logout, isAdmin: user?.role === 'admin' }
+  return { user, loading, handleLogin, logout, refreshUser, isAdmin: user?.role === 'admin' }
 }

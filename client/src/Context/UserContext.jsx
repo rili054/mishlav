@@ -27,8 +27,13 @@ export function UserProvider({ children }) {
     setUser(null)
   }
 
+  const refreshUser = async () => {
+    const { data } = await axios.get('/api/auth/me')
+    setUser(data)
+  }
+
   return (
-    <UserContext.Provider value={{ user, loading, login, logout }}>
+    <UserContext.Provider value={{ user, loading, login, logout, refreshUser }}>
       {children}
     </UserContext.Provider>
   )

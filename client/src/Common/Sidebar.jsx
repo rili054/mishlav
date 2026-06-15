@@ -13,6 +13,9 @@ export default function Sidebar() {
       <NavLink to="/visits" className={({ isActive }) => isActive ? styles.active : ''}>
         🏠 ביקורים
       </NavLink>
+      <NavLink to="/profile" className={({ isActive }) => isActive ? styles.active : ''}>
+        👤 הפרופיל שלי
+      </NavLink>
       {isAdmin && (
         <>
           <NavLink to="/admin" className={({ isActive }) => isActive ? styles.active : ''}>

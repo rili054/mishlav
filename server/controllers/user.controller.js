@@ -1,36 +1,49 @@
-const bcrypt = require('bcrypt')
-const pool = require('../config/db.config')
+const userService = require('../services/user.service')
 
 const getAll = async (req, res, next) => {
   try {
-    const [users] = await pool.query('SELECT id, name, email, role, created_at FROM users')
+    const users = await userService.getAllUsers()
     res.json(users)
   } catch (err) { next(err) }
 }
 
-
-
 const create = async (req, res, next) => {
   try {
-    const { name, email, password, role } = req.body
-    const [[exists]] = await pool.query('SELECT id FROM users WHERE email = ?', [email])
-    if (exists) return res.status(409).json({ message: 'אימייל כבר קיים' })
-    const [result] = await pool.query(
-      `INSERT INTO users (name, email, role) VALUES (?, ?, ?)`,
-      [name, email, role || 'controller']
-    )
-    const hashed = await bcrypt.hash(password, 10)
-    await pool.query('INSERT INTO password_table (user_id, hash_password) VALUES (?, ?)', [result.insertId, hashed])
-    const [[user]] = await pool.query('SELECT id, name, email, role FROM users WHERE id = ?', [result.insertId])
+    const { id, name, email, password, role } = req.body
+    const user = await userService.createUser(id, name, email, password, role)
     res.status(201).json(user)
-  } catch (err) { next(err) }
+  } catch (err) {
+    if (err.message.includes('כבר קיימ')) {
+      return res.status(409).json({ message: err.message })
+    }
+    if (err.message.includes('חובה')) {
+      return res.status(400).json({ message: err.message })
+    }
+    next(err)
+  }
 }
 
 const remove = async (req, res, next) => {
   try {
-    await pool.query('DELETE FROM users WHERE id = ?', [req.params.id])
+    await userService.deleteUser(req.params.id)
     res.json({ message: 'משתמש נמחק' })
   } catch (err) { next(err) }
 }
 
-module.exports = { getAll, create, remove }
+const updateProfile = async (req, res, next) => {
+  try {
+    const { name, email, currentPassword, newPassword } = req.body
+    const user = await userService.updateUserProfile(req.user.id, name, email, currentPassword, newPassword)
+    res.json(user)
+  } catch (err) {
+    if (err.message.includes('שגויה')) {
+      return res.status(401).json({ message: err.message })
+    }
+    if (err.message.includes('לא נמצא')) {
+      return res.status(404).json({ message: err.message })
+    }
+    next(err)
+  }
+}
+
+module.exports = { getAll, create, remove, updateProfile }

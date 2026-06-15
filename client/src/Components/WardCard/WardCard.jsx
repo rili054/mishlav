@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useAuth } from '../../Hooks/useAuth'
 import PersonalDetails from './tabs/PersonalDetails'
 import Residence from './tabs/Residence'
 import Guardian from './tabs/Guardian'
@@ -12,26 +13,29 @@ import Miscellaneous from './tabs/Miscellaneous'
 import styles from './WardCard.module.css'
 
 const TABS = [
-  { key: 'personal',  label: 'פרטים אישיים',    Component: PersonalDetails },
-  { key: 'residence', label: 'מגורים',           Component: Residence },
-  { key: 'guardian',  label: 'אפוטרופוס',        Component: Guardian },
-  { key: 'banking',   label: 'בנקים',            Component: Banking },
-  { key: 'forms',     label: 'טפסים',            Component: Forms },
-  { key: 'ni',        label: 'ביטוח לאומי',      Component: NationalInsurance },
-  { key: 'health',    label: 'בריאות',           Component: Health },
-  { key: 'caregiver', label: 'מטפל',             Component: Caregiver },
-  { key: 'contacts',  label: 'אנשי קשר',         Component: Contacts },
-  { key: 'misc',      label: 'שונות',            Component: Miscellaneous },
+  { key: 'personal',  label: 'פרטים אישיים',    Component: PersonalDetails, roles: ['admin', 'controller'] },
+  { key: 'residence', label: 'מגורים',           Component: Residence, roles: ['admin', 'controller'] },
+  { key: 'guardian',  label: 'אפוטרופוס',        Component: Guardian, roles: ['admin', 'controller'] },
+  { key: 'banking',   label: 'בנקים',            Component: Banking, roles: ['admin'] },
+  { key: 'forms',     label: 'טפסים',            Component: Forms, roles: ['admin', 'controller'] },
+  { key: 'ni',        label: 'ביטוח לאומי',      Component: NationalInsurance, roles: ['admin', 'controller'] },
+  { key: 'health',    label: 'בריאות',           Component: Health, roles: ['admin'] },
+  { key: 'caregiver', label: 'מטפל',             Component: Caregiver, roles: ['admin', 'controller'] },
+  { key: 'contacts',  label: 'אנשי קשר',         Component: Contacts, roles: ['admin', 'controller'] },
+  { key: 'misc',      label: 'שונות',            Component: Miscellaneous, roles: ['admin', 'controller'] },
 ]
 
 export default function WardCard({ ward, onChange, onSave }) {
+  const { user } = useAuth()
   const [activeTab, setActiveTab] = useState('personal')
-  const ActiveComponent = TABS.find(t => t.key === activeTab).Component
+  
+  const visibleTabs = TABS.filter(t => t.roles.includes(user?.role))
+  const ActiveComponent = visibleTabs.find(t => t.key === activeTab)?.Component || visibleTabs[0]?.Component
 
   return (
     <div className={styles.card}>
       <div className={styles.tabBar}>
-        {TABS.map(t => (
+        {visibleTabs.map(t => (
           <button
             key={t.key}
             className={`${styles.tab} ${activeTab === t.key ? styles.activeTab : ''}`}

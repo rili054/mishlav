@@ -6,6 +6,7 @@ import AdminRoute from './AdminRoute'
 
 import HomePage from '../Pages/HomePage'
 import LoginPage from '../Pages/LoginPage'
+import ProfilePage from '../Pages/ProfilePage'
 import WardsListPage from '../Pages/WardsListPage'
 import WardProfilePage from '../Pages/WardProfilePage'
 import VisitsPage from '../Pages/VisitsPage'
@@ -49,6 +50,11 @@ export default function AppRouter() {
         <Route path="/visits" element={
           <ProtectedRoute>
             <AppLayout><VisitsPage /></AppLayout>
+          </ProtectedRoute>
+        } />
+        <Route path="/profile" element={
+          <ProtectedRoute>
+            <AppLayout><ProfilePage /></AppLayout>
           </ProtectedRoute>
         } />
         <Route path="/admin" element={
