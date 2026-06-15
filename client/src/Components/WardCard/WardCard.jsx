@@ -10,6 +10,7 @@ import Health from './tabs/Health'
 import Caregiver from './tabs/Caregiver'
 import Contacts from './tabs/Contacts'
 import Miscellaneous from './tabs/Miscellaneous'
+import ControllerAssignment from './tabs/ControllerAssignment'
 import styles from './WardCard.module.css'
 
 const TABS = [
@@ -18,11 +19,12 @@ const TABS = [
   { key: 'guardian',  label: 'אפוטרופוס',        Component: Guardian, roles: ['admin', 'controller'] },
   { key: 'banking',   label: 'בנקים',            Component: Banking, roles: ['admin'] },
   { key: 'forms',     label: 'טפסים',            Component: Forms, roles: ['admin', 'controller'] },
-  { key: 'ni',        label: 'ביטוח לאומי',      Component: NationalInsurance, roles: ['admin', 'controller'] },
+  { key: 'ni',        label: 'ביטוח לאומי',      Component: NationalInsurance, roles: ['admin'] },
   { key: 'health',    label: 'בריאות',           Component: Health, roles: ['admin'] },
   { key: 'caregiver', label: 'מטפל',             Component: Caregiver, roles: ['admin', 'controller'] },
   { key: 'contacts',  label: 'אנשי קשר',         Component: Contacts, roles: ['admin', 'controller'] },
   { key: 'misc',      label: 'שונות',            Component: Miscellaneous, roles: ['admin', 'controller'] },
+  { key: 'assignment', label: 'הקצאת בקרים',    Component: ControllerAssignment, roles: ['admin'] },
 ]
 
 export default function WardCard({ ward, onChange, onSave }) {

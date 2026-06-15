@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { useWards } from '../Hooks/useWards'
 import { useSearch } from '../Hooks/useSearch'
 import { useAuth } from '../Hooks/useAuth'
+import { useIdValidation } from '../Hooks/useIdValidation'
 import SearchBar from '../Components/UI/SearchBar'
 import ConfirmDialog from '../Components/UI/ConfirmDialog'
 import GenericModal from '../Components/UI/GenericModal'
@@ -12,18 +13,34 @@ import styles from './WardsListPage.module.css'
 export default function WardsListPage() {
   const { wards, add, remove } = useWards()
   const { isAdmin } = useAuth()
+  const { validateIsraeliId } = useIdValidation()
   const { query, setQuery, filtered } = useSearch(wards, ['firstName', 'lastName', 'idNumber'])
   const [confirmId, setConfirmId] = useState(null)
   const [confirmWard, setConfirmWard] = useState(null)
   const [showAdd, setShowAdd] = useState(false)
   const [newWard, setNewWard] = useState({ firstName: '', lastName: '', idAshla: '' })
+  const [idError, setIdError] = useState('')
   const loading = !wards
+
+  const handleIdChange = (value) => {
+    setNewWard(p => ({ ...p, idAshla: value }))
+    if (value && !validateIsraeliId(value)) {
+      setIdError('תעודת זהות לא תקינה')
+    } else {
+      setIdError('')
+    }
+  }
 
   const handleAdd = async (e) => {
     e.preventDefault()
+    if (!validateIsraeliId(newWard.idAshla)) {
+      setIdError('תעודת זהות לא תקינה')
+      return
+    }
     await add(newWard)
     setShowAdd(false)
     setNewWard({ firstName: '', lastName: '', idAshla: '' })
+    setIdError('')
   }
 
   if (!wards) return <LoadingSpinner />
@@ -69,13 +86,25 @@ export default function WardsListPage() {
       {showAdd && (
         <GenericModal title='הוספת אשל"א' onClose={() => setShowAdd(false)}>
           <form onSubmit={handleAdd}>
-            {[['firstName', 'שם פרטי'], ['lastName', 'שם משפחה'], ['idAshla', 'ת.ז.']].map(([key, label]) => (
+            {[['firstName', 'שם פרטי'], ['lastName', 'שם משפחה']].map(([key, label]) => (
               <div className="form-group" key={key}>
                 <label>{label}</label>
                 <input type="text" value={newWard[key]} onChange={e => setNewWard(p => ({ ...p, [key]: e.target.value }))} required />
               </div>
             ))}
-            <button type="submit" className="btn-primary" style={{ width: '100%' }}>הוסף</button>
+            <div className="form-group">
+              <label>ת.ז.</label>
+              <input 
+                type="text" 
+                value={newWard.idAshla} 
+                onChange={e => handleIdChange(e.target.value)} 
+                required 
+                maxLength="9"
+                pattern="[0-9]*"
+              />
+              {idError && <span style={{ color: 'red', fontSize: '0.875rem' }}>{idError}</span>}
+            </div>
+            <button type="submit" className="btn-primary" style={{ width: '100%' }} disabled={!!idError}>הוסף</button>
           </form>
         </GenericModal>
       )}

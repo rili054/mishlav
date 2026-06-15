@@ -141,14 +141,14 @@ const uploadDocument = async (wardId, filename) => {
 const assignWardToController = async (wardId, controllerId, assignedBy) => {
   // בדיקה אם ההקצאה כבר קיימת
   const [[existing]] = await pool.query(
-    'SELECT id FROM controller_wards WHERE controllerId = ? AND wardId = ?',
+    'SELECT controllerId FROM controller_wards WHERE controllerId = ? AND wardId = ?',
     [controllerId, wardId]
   )
   
   if (existing) throw new Error('אשל"א כבר מוקצה לבקר זה')
   
   await pool.query(
-    'INSERT INTO controller_wards (controllerId, wardId) VALUES (?, ?)',
+    'INSERT INTO controller_wards (controllerId, wardId, assignedAt) VALUES (?, ?, NOW())',
     [controllerId, wardId]
   )
 }
