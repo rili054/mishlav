@@ -18,5 +18,5 @@
   transition: background 0.2s;
 }
 
-.sidebar a:hover { background: #f5efe6; color: #c8a96e; }
-.active { background: #f5efe6 !important; color: #c8a96e !important; font-weight: 700; border-right: 3px solid #c8a96e; }
+.sidebar a:hover { background: #f5efe6; color: #f57812; }
+.active { background: #f5efe6 !important; color: #f57812 !important; font-weight: 700; border-right: 3px solid #f57812; }

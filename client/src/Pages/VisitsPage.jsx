@@ -3,7 +3,7 @@ import { useWards } from '../Hooks/useWards'
 import { useVisits } from '../Hooks/useVisits'
 import VisitForm from '../Components/VisitReport/VisitForm'
 import VisitsList from '../Components/VisitReport/VisitsList'
-import styles from './VisitsPage.module.css'
+import styles from '../styles/pages/VisitsPage.module.css'
 
 export default function VisitsPage() {
   const { wards } = useWards()

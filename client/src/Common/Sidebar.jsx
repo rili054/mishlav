@@ -1,6 +1,6 @@
 import { NavLink } from 'react-router-dom'
 import { useAuth } from '../Hooks/useAuth'
-import styles from './Sidebar.module.css'
+import styles from '../styles/common/Sidebar.module.css'
 
 export default function Sidebar() {
   const { isAdmin } = useAuth()

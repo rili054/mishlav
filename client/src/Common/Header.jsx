@@ -1,12 +1,15 @@
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../Hooks/useAuth'
-import styles from './Header.module.css'
+import styles from '../styles/common/Header.module.css'
 
 export default function Header() {
   const { user, logout, isAdmin } = useAuth()
   const navigate = useNavigate()
 
-  const handleLogout = async () => { await logout(); navigate('/') }
+  const handleLogout = async () => { 
+    await logout()
+    navigate('/') 
+  }
 
   return (
     <header className={styles.header}>

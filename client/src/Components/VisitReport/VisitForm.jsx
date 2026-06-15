@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useVisits } from '../../Hooks/useVisits'
 import { useToast } from '../../Context/ToastContext'
-import styles from './VisitForm.module.css'
+import styles from '../../styles/components/VisitForm.module.css'
 
 export default function VisitForm({ wardId, onClose }) {
   const { addVisit } = useVisits(wardId)

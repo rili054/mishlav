@@ -1,5 +1,5 @@
 import { useToast } from '../../Context/ToastContext'
-import styles from './ToastMessage.module.css'
+import styles from '../../styles/components/ToastMessage.module.css'
 
 export default function ToastMessage() {
   const { toast } = useToast()

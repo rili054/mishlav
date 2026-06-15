@@ -1,4 +1,4 @@
-import styles from './GenericModal.module.css'
+import styles from '../../styles/components/GenericModal.module.css'
 
 export default function GenericModal({ title, children, onClose }) {
   return (

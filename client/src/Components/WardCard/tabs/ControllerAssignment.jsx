@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 import { useUsers } from '../../../Hooks/useUsers'
 import { useToast } from '../../../Context/ToastContext'
 import axios from 'axios'
@@ -12,11 +12,7 @@ export default function ControllerAssignment({ wardId }) {
 
   const controllers = users.filter(u => u.role === 'controller')
 
-  useEffect(() => {
-    fetchAssignedControllers()
-  }, [wardId])
-
-  const fetchAssignedControllers = async () => {
+  const fetchAssignedControllers = useCallback(async () => {
     try {
       const { data } = await axios.get(`/api/wards/${wardId}/controllers`)
       setAssignedControllers(data)
@@ -25,7 +21,11 @@ export default function ControllerAssignment({ wardId }) {
     } finally {
       setLoading(false)
     }
-  }
+  }, [wardId])
+
+  useEffect(() => {
+    fetchAssignedControllers()
+  }, [fetchAssignedControllers])
 
   const handleAssign = async () => {
     if (!selectedController) return

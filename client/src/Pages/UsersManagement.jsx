@@ -3,7 +3,7 @@ import { useUsers } from '../Hooks/useUsers'
 import RegisterForm from '../Auth/RegisterForm'
 import ConfirmDialog from '../Components/UI/ConfirmDialog'
 import GenericModal from '../Components/UI/GenericModal'
-import styles from './UsersManagement.module.css'
+import styles from '../styles/pages/UsersManagement.module.css'
 
 export default function UsersManagement() {
   const { users, deleteUser } = useUsers()

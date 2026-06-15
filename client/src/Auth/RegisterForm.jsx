@@ -2,8 +2,7 @@ import { useState } from 'react'
 import axios from 'axios'
 import { useToast } from '../Context/ToastContext'
 import { useIdValidation } from '../Hooks/useIdValidation'
-import styles from './LoginForm.module.css'
-
+import styles from '../styles/auth/LoginForm.module.css'
 export default function RegisterForm({ onSuccess }) {
   const [form, setForm] = useState({ id: '', name: '', email: '', password: '', role: 'controller' })
   const { showToast } = useToast()

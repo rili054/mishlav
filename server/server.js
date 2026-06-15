@@ -12,7 +12,7 @@ app.use(cookieParser())
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')))
 
 app.use('/api/auth',   require('./routes/auth.routes'))
-app.use('/api/wards',  require('./routes/ward.routes'))
+app.use('/api/wards',  require('./routes/wards'))
 app.use('/api/visits', require('./routes/visit.routes'))
 app.use('/api/users',  require('./routes/user.routes'))
 app.use('/api/admin',  require('./routes/admin.routes'))

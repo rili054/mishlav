@@ -1,4 +1,4 @@
-import styles from './VisitItem.module.css'
+import styles from '../../styles/components/VisitItem.module.css'
 
 export default function VisitItem({ visit }) {
   const receiptFullUrl = visit.receiptUrl ? `http://localhost:5000${visit.receiptUrl}` : null

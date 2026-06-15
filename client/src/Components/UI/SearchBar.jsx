@@ -1,4 +1,4 @@
-import styles from './SearchBar.module.css'
+import styles from '../../styles/components/SearchBar.module.css'
 
 export default function SearchBar({ value, onChange, placeholder = 'חיפוש...' }) {
   return (

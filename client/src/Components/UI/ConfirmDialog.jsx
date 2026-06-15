@@ -1,4 +1,4 @@
-import styles from './ConfirmDialog.module.css'
+import styles from '../../styles/components/ConfirmDialog.module.css'
 
 export default function ConfirmDialog({ message, onConfirm, onCancel }) {
   return (

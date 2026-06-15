@@ -11,7 +11,7 @@ import Caregiver from './tabs/Caregiver'
 import Contacts from './tabs/Contacts'
 import Miscellaneous from './tabs/Miscellaneous'
 import ControllerAssignment from './tabs/ControllerAssignment'
-import styles from './WardCard.module.css'
+import styles from '../../styles/components/WardCard.module.css'
 
 const TABS = [
   { key: 'personal',  label: 'פרטים אישיים',    Component: PersonalDetails, roles: ['admin', 'controller'] },
@@ -27,7 +27,7 @@ const TABS = [
   { key: 'assignment', label: 'הקצאת בקרים',    Component: ControllerAssignment, roles: ['admin'] },
 ]
 
-export default function WardCard({ ward, onChange, onSave }) {
+export default function WardCard({ wardId }) {
   const { user } = useAuth()
   const [activeTab, setActiveTab] = useState('personal')
   
@@ -48,13 +48,8 @@ export default function WardCard({ ward, onChange, onSave }) {
         ))}
       </div>
       <div className={styles.tabContent}>
-        <ActiveComponent ward={ward} onChange={onChange} wardId={ward.id} />
+        <ActiveComponent wardId={wardId} />
       </div>
-      {onSave && (
-        <div className={styles.actions}>
-          <button className="btn-primary" onClick={onSave}>שמור שינויים</button>
-        </div>
-      )}
     </div>
   )
 }

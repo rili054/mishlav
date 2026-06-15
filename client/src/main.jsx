@@ -6,13 +6,11 @@ import { ToastProvider } from './Context/ToastContext'
 import { WardProvider } from './Context/WardContext'
 
 ReactDOM.createRoot(document.getElementById('root')).render(
-  <React.StrictMode>
-    <UserProvider>
-      <WardProvider>
-        <ToastProvider>
-          <App />
-        </ToastProvider>
-      </WardProvider>
-    </UserProvider>
-  </React.StrictMode>
+  <UserProvider>
+    <WardProvider>
+      <ToastProvider>
+        <App />
+      </ToastProvider>
+    </WardProvider>
+  </UserProvider>
 )

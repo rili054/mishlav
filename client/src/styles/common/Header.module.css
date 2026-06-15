@@ -4,7 +4,7 @@
   align-items: center;
   padding: 0.5rem 2rem;
   background: #ffffff;
-  border-bottom: 3px solid #c8a96e;
+  border-bottom: 3px solid #f57812;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
   position: sticky;
   top: 0;
@@ -43,23 +43,23 @@
   right: 0;
   width: 0;
   height: 2px;
-  background: #c8a96e;
+  background: #f57812;
   transition: width 0.2s;
 }
 
-.nav a:hover { color: #c8a96e; }
+.nav a:hover { color: #f57812; }
 .nav a:hover::after { width: 100%; }
 
 .userName {
-  color: #c8a96e;
+  color: #f57812;
   font-weight: 700;
   font-size: 0.9rem;
 }
 
 .logoutBtn {
   background: transparent;
-  border: 2px solid #c8a96e;
-  color: #c8a96e;
+  border: 2px solid #f57812;
+  color: #f57812;
   border-radius: 20px;
   padding: 0.35rem 1rem;
   font-weight: 600;
@@ -69,12 +69,12 @@
 }
 
 .logoutBtn:hover {
-  background: #c8a96e;
+  background: #f57812;
   color: #fff;
 }
 
 .loginBtn {
-  background: #c8a96e;
+  background: #f57812;
   color: #fff;
   border: none;
   border-radius: 20px;

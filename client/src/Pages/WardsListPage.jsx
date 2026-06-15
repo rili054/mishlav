@@ -8,7 +8,7 @@ import SearchBar from '../Components/UI/SearchBar'
 import ConfirmDialog from '../Components/UI/ConfirmDialog'
 import GenericModal from '../Components/UI/GenericModal'
 import LoadingSpinner from '../Components/UI/LoadingSpinner'
-import styles from './WardsListPage.module.css'
+import styles from '../styles/pages/WardsListPage.module.css'
 
 export default function WardsListPage() {
   const { wards, add, remove } = useWards()

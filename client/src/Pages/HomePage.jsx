@@ -1,12 +1,11 @@
 import { Link } from 'react-router-dom'
 import Header from '../Common/Header'
 import Footer from '../Common/Footer'
-import styles from './HomePage.module.css'
+import styles from '../styles/pages/HomePage.module.css'
 
 export default function HomePage() {
   return (
     <div className={styles.page}>
-      <Header />
       <main className={styles.main}>
         <section className={styles.hero}>
           <h1>עמותת אפוטרופסות</h1>

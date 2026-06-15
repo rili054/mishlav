@@ -1,23 +1,31 @@
-import { createContext, useContext, useState, useCallback } from 'react'
+import { createContext, useContext, useState, useCallback, useRef } from 'react'
 import axios from 'axios'
 
 const WardContext = createContext()
 
 export function WardProvider({ children }) {
   const [wards, setWards] = useState([])
-  const [loaded, setLoaded] = useState(false)
+  const loadedRef = useRef(false)
 
   const fetchWards = useCallback(async () => {
-    if (loaded) return // לא טוען שוב אם כבר נטען
-    const { data } = await axios.get('/api/wards')
-    setWards(data)
-    setLoaded(true)
-  }, [loaded])
+    if (loadedRef.current) return
+    try {
+      const { data } = await axios.get('/api/wards')
+      setWards(data)
+      loadedRef.current = true
+    } catch (err) {
+      console.error('Error fetching wards:', err)
+    }
+  }, [])
 
   const refetchWards = useCallback(async () => {
-    const { data } = await axios.get('/api/wards')
-    setWards(data)
-    setLoaded(true)
+    try {
+      const { data } = await axios.get('/api/wards')
+      setWards(data)
+      loadedRef.current = true
+    } catch (err) {
+      console.error('Error refetching wards:', err)
+    }
   }, [])
 
   const addWard = async (wardData) => {

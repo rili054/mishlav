@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { useAuth } from '../Hooks/useAuth'
 import { useToast } from '../Context/ToastContext'
 import axios from 'axios'
-import styles from './LoginPage.module.css'
 
 export default function ProfilePage() {
   const { user, updateUser } = useAuth()
@@ -50,7 +49,7 @@ export default function ProfilePage() {
   return (
     <div style={{ maxWidth: '500px', margin: '2rem auto', padding: '0 1rem' }}>
       <h1>הפרופיל שלי</h1>
-      <form onSubmit={handleSubmit} className={styles.form}>
+      <form onSubmit={handleSubmit} style={{ background: 'white', padding: '2rem', borderRadius: '8px', boxShadow: '0 2px 4px rgba(0,0,0,0.1)' }}>
         <div className="form-group">
           <label>שם מלא</label>
           <input

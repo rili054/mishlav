@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../Hooks/useAuth'
-import styles from './LoginForm.module.css'
+import styles from '../styles/auth/LoginForm.module.css'
 
 export default function LoginForm() {
   const [email, setEmail] = useState('')

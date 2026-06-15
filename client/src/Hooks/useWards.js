@@ -6,7 +6,9 @@ export function useWards() {
   const ctx = useWardContext()
   const { showToast } = useToast()
 
-  useEffect(() => { ctx.fetchWards() }, [])
+  useEffect(() => { 
+    ctx.fetchWards()
+  }, [ctx.fetchWards])
 
   const add = async (data) => {
     try { return await ctx.addWard(data) }
