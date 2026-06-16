@@ -6,17 +6,13 @@ const getAllUsers = async () => {
 }
 
 const createUser = async (id, name, email, password, role) => {
-  // בדיקות קלט - לוגיקה עסקית
   if (!id) throw new Error('תעודת זהות חובה')
   
-  // בדיקת כפילות - לוגיקה עסקית
   const exists = await userModel.findByEmailOrId(email, id)
   if (exists) throw new Error('אימייל או תעודת זהות כבר קיימים')
   
-  // יצירת משתמש
   await userModel.insert(id, name, email, role || 'controller')
   
-  // הצפנת סיסמה - לוגיקה עסקית
   const hashed = await bcrypt.hash(password, 10)
   await userModel.insertPassword(id, hashed)
   
