@@ -1,19 +1,16 @@
-const pool = require('../../config/db.config')
+const db = require('../../dal/database')
 
 /**
  * שכבת גישה לטבלת wards_living
  * מכילה מידע מגורים: כתובת, עיר, סוג מגורים
  */
 
-// קריאה לפי ת.ז. אשל"א
 const getById = async (idAshla) => {
-  const [[row]] = await pool.query('SELECT * FROM wards_living WHERE id_ashla = ?', [idAshla])
-  return row
+  return await db.queryOne('SELECT * FROM wards_living WHERE id_ashla = ?', [idAshla])
 }
 
-// יצירת רשומת מגורים חדשה
 const create = async (idAshla, data = {}) => {
-  await pool.query(
+  await db.execute(
     'INSERT INTO wards_living (id_ashla, type_residence, name_institution, address, city) VALUES (?, ?, ?, ?, ?)',
     [
       idAshla,
@@ -25,9 +22,8 @@ const create = async (idAshla, data = {}) => {
   )
 }
 
-// עדכון מידע מגורים
 const update = async (idAshla, data) => {
-  await pool.query(
+  await db.execute(
     'UPDATE wards_living SET type_residence=?, name_institution=?, address=?, city=? WHERE id_ashla=?',
     [data.typeResidence, data.nameInstitution, data.address, data.city, idAshla]
   )

@@ -5,14 +5,25 @@ import { useToast } from '../../../Context/ToastContext'
 export default function Guardian({ wardId }) {
   const { showToast } = useToast()
   const [ward, setWard] = useState({})
+  const [originalWard, setOriginalWard] = useState({})
   
   useEffect(() => {
     axios.get(`/api/wards/ordain/${wardId}`)
-      .then(r => setWard(r.data))
+      .then(r => {
+        setWard(r.data)
+        setOriginalWard(r.data)
+      })
       .catch(() => showToast('שגיאה בטעינה', 'error'))
   }, [wardId, showToast])
   
   const handleSave = async () => {
+    const hasChanges = JSON.stringify(ward) !== JSON.stringify(originalWard)
+    
+    if (!hasChanges) {
+      showToast('לא בוצעו שינויים', 'info')
+      return
+    }
+    
     try {
       await axios.put(`/api/wards/ordain/${wardId}`, {
         typeOrdain: ward.type_ordain,
@@ -23,6 +34,7 @@ export default function Guardian({ wardId }) {
         courtCase: ward.court_case,
         courtName: ward.court_name
       })
+      setOriginalWard(ward)
       showToast('פרטי אפוטרופסות עודכנו')
     } catch {
       showToast('שגיאה בשמירה', 'error')

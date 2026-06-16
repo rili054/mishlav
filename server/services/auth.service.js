@@ -1,9 +1,9 @@
 const bcrypt = require('bcrypt')
-const pool = require('../config/db.config')
+const db = require('../dal/database')
 const { signToken } = require('../config/jwt.config')
 
 const authenticateUser = async (email, password) => {
-  const [[user]] = await pool.query(
+  const user = await db.queryOne(
     `SELECT u.*, pt.hash_password AS hash
      FROM users u
      LEFT JOIN password_table pt ON u.id = pt.user_id
@@ -25,7 +25,7 @@ const authenticateUser = async (email, password) => {
 }
 
 const getUserById = async (userId) => {
-  const [[user]] = await pool.query('SELECT id, name, email, role FROM users WHERE id = ?', [userId])
+  const user = await db.queryOne('SELECT id, name, email, role FROM users WHERE id = ?', [userId])
   if (!user) throw new Error('משתמש לא נמצא')
   return user
 }

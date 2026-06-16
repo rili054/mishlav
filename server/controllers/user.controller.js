@@ -47,3 +47,4 @@ const updateProfile = async (req, res, next) => {
 }
 
 module.exports = { getAll, create, remove, updateProfile }
+ 

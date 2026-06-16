@@ -5,14 +5,25 @@ import { useToast } from '../../../Context/ToastContext'
 export default function Residence({ wardId }) {
   const { showToast } = useToast()
   const [ward, setWard] = useState({})
+  const [originalWard, setOriginalWard] = useState({})
   
   useEffect(() => {
     axios.get(`/api/wards/living/${wardId}`)
-      .then(r => setWard(r.data))
+      .then(r => {
+        setWard(r.data)
+        setOriginalWard(r.data)
+      })
       .catch(() => showToast('שגיאה בטעינה', 'error'))
   }, [wardId, showToast])
   
   const handleSave = async () => {
+    const hasChanges = JSON.stringify(ward) !== JSON.stringify(originalWard)
+    
+    if (!hasChanges) {
+      showToast('לא בוצעו שינויים', 'info')
+      return
+    }
+    
     try {
       await axios.put(`/api/wards/living/${wardId}`, {
         typeResidence: ward.type_residence,
@@ -20,6 +31,7 @@ export default function Residence({ wardId }) {
         address: ward.address,
         city: ward.city
       })
+      setOriginalWard(ward)
       showToast('מידע מגורים עודכן')
     } catch {
       showToast('שגיאה בשמירה', 'error')

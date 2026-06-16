@@ -5,14 +5,25 @@ import { useToast } from '../../../Context/ToastContext'
 export default function Banking({ wardId }) {
   const { showToast } = useToast()
   const [ward, setWard] = useState({})
+  const [originalWard, setOriginalWard] = useState({})
   
   useEffect(() => {
     axios.get(`/api/wards/bank/${wardId}`)
-      .then(r => setWard(r.data))
+      .then(r => {
+        setWard(r.data)
+        setOriginalWard(r.data)
+      })
       .catch(() => showToast('שגיאה בטעינה', 'error'))
   }, [wardId, showToast])
   
   const handleSave = async () => {
+    const hasChanges = JSON.stringify(ward) !== JSON.stringify(originalWard)
+    
+    if (!hasChanges) {
+      showToast('לא בוצעו שינויים', 'info')
+      return
+    }
+    
     try {
       await axios.put(`/api/wards/bank/${wardId}`, {
         bankName: ward.bank_name,
@@ -20,6 +31,7 @@ export default function Banking({ wardId }) {
         accountNumber: ward.account_number,
         balanceDayAppointment: ward.Balance_day_appointment
       })
+      setOriginalWard(ward)
       showToast('פרטי בנק עודכנו')
     } catch {
       showToast('שגיאה בשמירה', 'error')

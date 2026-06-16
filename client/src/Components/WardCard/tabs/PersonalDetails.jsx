@@ -5,14 +5,25 @@ import { useToast } from '../../../Context/ToastContext'
 export default function PersonalDetails({ wardId, onChange }) {
   const { showToast } = useToast()
   const [ward, setWard] = useState({})
+  const [originalWard, setOriginalWard] = useState({})
   
   useEffect(() => {
     axios.get(`/api/wards/base/${wardId}`)
-      .then(r => setWard(r.data))
+      .then(r => {
+        setWard(r.data)
+        setOriginalWard(r.data)
+      })
       .catch(() => showToast('שגיאה בטעינה', 'error'))
   }, [wardId, showToast])
   
   const handleSave = async () => {
+    const hasChanges = JSON.stringify(ward) !== JSON.stringify(originalWard)
+    
+    if (!hasChanges) {
+      showToast('לא בוצעו שינויים', 'info')
+      return
+    }
+    
     try {
       await axios.put(`/api/wards/base/${wardId}`, {
         firstName: ward.first_name,
@@ -21,6 +32,7 @@ export default function PersonalDetails({ wardId, onChange }) {
         birthDate: ward.birth_date,
         status: ward.status
       })
+      setOriginalWard(ward)
       showToast('פרטים אישיים עודכנו')
     } catch {
       showToast('שגיאה בשמירה', 'error')

@@ -5,16 +5,28 @@ import { useToast } from '../../../Context/ToastContext'
 export default function Miscellaneous({ wardId }) {
   const { showToast } = useToast()
   const [ward, setWard] = useState({})
+  const [originalWard, setOriginalWard] = useState({})
   
   useEffect(() => {
     axios.get(`/api/wards/base/${wardId}`)
-      .then(r => setWard(r.data))
+      .then(r => {
+        setWard(r.data)
+        setOriginalWard(r.data)
+      })
       .catch(() => showToast('שגיאה בטעינה', 'error'))
   }, [wardId, showToast])
   
   const handleSave = async () => {
+    const hasChanges = JSON.stringify(ward) !== JSON.stringify(originalWard)
+    
+    if (!hasChanges) {
+      showToast('לא בוצעו שינויים', 'info')
+      return
+    }
+    
     try {
       await axios.put(`/api/wards/base/${wardId}`, ward)
+      setOriginalWard(ward)
       showToast('פרטים עודכנו')
     } catch {
       showToast('שגיאה בשמירה', 'error')

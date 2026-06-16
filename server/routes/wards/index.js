@@ -1,17 +1,12 @@
 const router = require('express').Router()
 const auth = require('../../middleware/auth.middleware')
 const admin = require('../../middleware/role.middleware')
-const { documentUpload } = require('../../middleware/upload.middleware')
-const { getAll, getOne, create, update, remove, uploadDocument, assignController, unassignController, getControllers } = require('../../controllers/wards')
+const { getAll, create, remove } = require('../../controllers/wards')
 
-// נתיבים ראשיים (Backward compatibility)
-router.get('/',             auth, getAll)
-router.post('/',            auth, admin, create)
-router.post('/documents',   auth, documentUpload.single('document'), uploadDocument)
-router.post('/:id/assign',  auth, admin, assignController)
-router.post('/:id/unassign', auth, admin, unassignController)
-router.get('/:id/controllers', auth, admin, getControllers)
-router.delete('/:id',       auth, admin, remove)
+// נתיבים ראשיים - מקבילים ל-service
+router.get('/',      auth, getAll)        // getAllWards
+router.post('/',     auth, admin, create) // createWard
+router.delete('/:id', auth, admin, remove) // deleteWard
 
 // נתיבים מפוצלים לפי טבלאות
 router.use('/base', require('./wardsBase.routes'))

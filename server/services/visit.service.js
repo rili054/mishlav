@@ -1,7 +1,7 @@
-const pool = require('../config/db.config')
+const db = require('../dal/database')
 
 const getVisitsByWard = async (wardId) => {
-  const [visits] = await pool.query(
+  const visits = await db.query(
     'SELECT * FROM visits WHERE wardId = ? ORDER BY date DESC',
     [wardId]
   )
@@ -19,12 +19,12 @@ const getVisitsByWard = async (wardId) => {
 const createVisit = async (wardId, controllerId, controllerName, date, notes, receiptFilename) => {
   const receiptUrl = receiptFilename ? `/uploads/receipts/${receiptFilename}` : null
   
-  await pool.query(
+  await db.execute(
     'INSERT INTO visits (wardId, controllerId, controllerName, date, notes, receiptUrl) VALUES (?, ?, ?, ?, ?, ?)',
     [wardId, controllerId, controllerName, date, notes, receiptUrl]
   )
   
-  const [[visit]] = await pool.query(
+  const visit = await db.queryOne(
     'SELECT * FROM visits WHERE wardId = ? AND controllerId = ? AND date = ?',
     [wardId, controllerId, date]
   )

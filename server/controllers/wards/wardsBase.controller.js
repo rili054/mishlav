@@ -1,12 +1,5 @@
 const wardsBaseService = require('../../services/wards/wardsBase.service')
 
-const getAll = async (req, res, next) => {
-  try {
-    const wards = await wardsBaseService.getAll()
-    res.json(wards)
-  } catch (err) { next(err) }
-}
-
 const getOne = async (req, res, next) => {
   try {
     const ward = await wardsBaseService.getById(req.params.id)
@@ -22,4 +15,4 @@ const update = async (req, res, next) => {
   } catch (err) { next(err) }
 }
 
-module.exports = { getAll, getOne, update }
+module.exports = { getOne, update }

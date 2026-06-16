@@ -16,7 +16,9 @@ const ALLOWANCE_TYPES = [
 export default function NationalInsurance({ wardId }) {
   const { showToast } = useToast()
   const [ward, setWard] = useState({})
+  const [originalWard, setOriginalWard] = useState({})
   const [selectedAllowances, setSelectedAllowances] = useState([])
+  const [originalAllowances, setOriginalAllowances] = useState([])
   const [isDropdownOpen, setIsDropdownOpen] = useState(false)
   const dropdownRef = useRef(null)
 
@@ -34,21 +36,33 @@ export default function NationalInsurance({ wardId }) {
     axios.get(`/api/wards/national-security/${wardId}`)
       .then(r => {
         setWard(r.data)
+        setOriginalWard(r.data)
         if (r.data.allowances_type) {
           const types = r.data.allowances_type.split(',').filter(t => t)
           setSelectedAllowances(types)
+          setOriginalAllowances(types)
         }
       })
       .catch(() => showToast('שגיאה בטעינה', 'error'))
   }, [wardId, showToast])
 
   const handleSave = async () => {
+    const wardChanged = JSON.stringify(ward) !== JSON.stringify(originalWard)
+    const allowancesChanged = JSON.stringify(selectedAllowances) !== JSON.stringify(originalAllowances)
+    
+    if (!wardChanged && !allowancesChanged) {
+      showToast('לא בוצעו שינויים', 'info')
+      return
+    }
+    
     try {
       await axios.put(`/api/wards/national-security/${wardId}`, {
         branchCare: ward.branch_care,
         allowancesType: selectedAllowances.join(','),
         allowancesAmount: ward.allowances_amount
       })
+      setOriginalWard(ward)
+      setOriginalAllowances(selectedAllowances)
       showToast('פרטי ביטוח לאומי עודכנו')
     } catch {
       showToast('שגיאה בשמירה', 'error')

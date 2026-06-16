@@ -1,4 +1,4 @@
-const pool = require('../../config/db.config')
+const db = require('../../dal/database')
 const wardsBaseService = require('./wardsBase.service')
 const wardsLivingService = require('./wardsLiving.service')
 const wardsOrdainService = require('./wardsOrdain.service')
@@ -28,30 +28,26 @@ const getAllWards = async (userId, userRole) => {
   
   if (userRole === 'controller') {
     query += ` WHERE cw.controllerId = ?`
-    const [rows] = await pool.query(query, [userId])
-    return rows
+    return await db.query(query, [userId])
   }
   
-  const [rows] = await pool.query(query)
-  return rows
+  return await db.query(query)
 }
 
 /**
  * יוצר אשל"א חדש בכל 5 הטבלאות
  */
 const createWard = async (idAshla, firstName, lastName, caseNumber) => {
-  const conn = await pool.getConnection()
+  const conn = await db.beginTransaction()
   
   try {
-    await conn.beginTransaction()
-    
     const base = await wardsBaseService.create(idAshla, firstName, lastName, caseNumber)
     await wardsLivingService.create(idAshla)
     await wardsOrdainService.create(idAshla)
     await wardsBankService.create(idAshla)
     await wardsNationalSecurityService.create(idAshla)
     
-    await conn.commit()
+    await db.commit(conn)
     
     return {
       id: base.id_ashla,
@@ -62,10 +58,8 @@ const createWard = async (idAshla, firstName, lastName, caseNumber) => {
       status: base.status
     }
   } catch (err) {
-    await conn.rollback()
+    await db.rollback(conn)
     throw err
-  } finally {
-    conn.release()
   }
 }
 
