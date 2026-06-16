@@ -1,0 +1,16 @@
+.overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.5);
+  display: flex; align-items: center; justify-content: center; z-index: 1000;
+}
+.modal {
+  background: #fff; border-radius: 12px; width: min(90vw, 600px);
+  max-height: 85vh; display: flex; flex-direction: column;
+}
+.header {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1rem 1.5rem; border-bottom: 1px solid #e5e7eb;
+}
+.header h3 { color: #1e3a5f; }
+.closeBtn { background: none; color: #6b7280; font-size: 1.1rem; padding: 0.25rem 0.5rem; }
+.closeBtn:hover { color: #dc2626; }
+.body { padding: 1.5rem; overflow-y: auto; }

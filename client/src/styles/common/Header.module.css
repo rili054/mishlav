@@ -1,0 +1,208 @@
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 1rem;
+  background: #ffffff;
+  border-bottom: 3px solid #f57812;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.brand a {
+  display: flex;
+  align-items: center;
+}
+
+.logo {
+  height: 60px;
+  width: auto;
+  object-fit: contain;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.nav a {
+  color: #2c3e50;
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: color 0.2s;
+  position: relative;
+}
+
+.nav a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  right: 0;
+  width: 0;
+  height: 2px;
+  background: #f57812;
+  transition: width 0.2s;
+}
+
+.nav a:hover { color: #f57812; }
+.nav a:hover::after { width: 100%; }
+
+.userName {
+  color: #f57812;
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+.userMenu {
+  position: relative;
+}
+
+.profileDropdown {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: 0;
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 10px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.13);
+  padding: 1rem;
+  min-width: 280px;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.profileTitle {
+  margin: 0 0 0.5rem 0;
+  font-size: 1rem;
+  color: #2c3e50;
+  border-bottom: 2px solid #f57812;
+  padding-bottom: 0.4rem;
+}
+
+.profileFieldRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.profileFieldInfo {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.profileFieldLabel {
+  font-size: 0.75rem;
+  color: #888;
+}
+
+.profileFieldValue {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #2c3e50;
+}
+
+.profileFieldInput {
+  font-size: 0.9rem;
+  border: 1px solid #f57812;
+  border-radius: 6px;
+  padding: 0.2rem 0.4rem;
+  outline: none;
+}
+
+.profileFieldActions {
+  display: flex;
+  gap: 0.3rem;
+}
+
+.editBtn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  padding: 0;
+}
+
+.profileDivider {
+  border: none;
+  border-top: 1px solid #eee;
+  margin: 0.25rem 0;
+}
+
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+
+.modal {
+  background: #fff;
+  padding: 2rem;
+  border-radius: 10px;
+  min-width: 300px;
+  position: relative;
+}
+
+.closeBtn {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.75rem;
+  background: none;
+  border: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+  color: #888;
+}
+
+.logoutBtn {
+  background: transparent;
+  border: 2px solid #f57812;
+  color: #f57812;
+  border-radius: 20px;
+  padding: 0.35rem 1rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: all 0.2s;
+  cursor: pointer;
+}
+
+.logoutBtn:hover {
+  background: #f57812;
+  color: #fff;
+}
+
+.loginBtn {
+  background: #f57812;
+  color: #fff;
+  border: none;
+  border-radius: 20px;
+  padding: 0.4rem 1.25rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.loginBtn:hover { background: #b8955a; }
+
+@media (max-width: 600px) {
+  .header { padding: 0.5rem; }
+  .logo { height: 40px; }
+  .nav { gap: 0.5rem; font-size: 0.85rem; }
+  .userName { display: none; }
+}
