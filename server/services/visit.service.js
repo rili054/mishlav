@@ -1,10 +1,9 @@
-const db = require('../dal/database')
+const visitModel = require('../models/visit.model')
 
 const getVisitsByWard = async (wardId) => {
-  const visits = await db.query(
-    'SELECT * FROM visits WHERE wardId = ? ORDER BY date DESC',
-    [wardId]
-  )
+  const visits = await visitModel.findByWardId(wardId)
+  
+  // עיבוד ועיצוב הנתונים - לוגיקה עסקית
   return visits.map(v => ({
     wardId: v.wardId,
     controllerId: v.controllerId,
@@ -17,17 +16,12 @@ const getVisitsByWard = async (wardId) => {
 }
 
 const createVisit = async (wardId, controllerId, controllerName, date, notes, receiptFilename) => {
+  // בניית URL לקבלה - לוגיקה עסקית
   const receiptUrl = receiptFilename ? `/uploads/receipts/${receiptFilename}` : null
   
-  await db.execute(
-    'INSERT INTO visits (wardId, controllerId, controllerName, date, notes, receiptUrl) VALUES (?, ?, ?, ?, ?, ?)',
-    [wardId, controllerId, controllerName, date, notes, receiptUrl]
-  )
+  await visitModel.insert(wardId, controllerId, controllerName, date, notes, receiptUrl)
   
-  const visit = await db.queryOne(
-    'SELECT * FROM visits WHERE wardId = ? AND controllerId = ? AND date = ?',
-    [wardId, controllerId, date]
-  )
+  const visit = await visitModel.findByDetails(wardId, controllerId, date)
   
   return {
     wardId: visit.wardId,

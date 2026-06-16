@@ -1,43 +1,25 @@
-const db = require('../../dal/database')
+const wardsModel = require('../../models/wards/usingAFEwTAbles.model')
 const wardsBaseService = require('./wardsBase.service')
 const wardsLivingService = require('./wardsLiving.service')
 const wardsOrdainService = require('./wardsOrdain.service')
 const wardsBankService = require('./wardsBank.service')
 const wardsNationalSecurityService = require('./wardsNationalSecurity.service')
+const db = require('../../dal/database')
 
 /**
- * מחזיר רשימת אשל"ות לפי הרשאות המשתמש
- * @param {number} userId - מזהה המשתמש
- * @param {string} userRole - תפקיד (admin/controller)
- * @returns {array} רשימת אשל"ות
+ * Services Layer - לוגיקה עסקית מרכזית לאשל"ות
+ * כאן מתבצעים חישובים, טרנזקציות, בדיקות הרשאות
  */
+
 const getAllWards = async (userId, userRole) => {
-  let query = `
-    SELECT 
-      b.id_ashla AS id,
-      b.first_name AS firstName,
-      b.last_name AS lastName,
-      b.case_number AS caseNumber,
-      b.status,
-      l.city,
-      u.name AS controllerName
-    FROM wards_base b
-    LEFT JOIN wards_living l ON b.id_ashla = l.id_ashla
-    LEFT JOIN controller_wards cw ON b.id_ashla = cw.wardId
-    LEFT JOIN users u ON cw.controllerId = u.id`
-  
-  if (userRole === 'controller') {
-    query += ` WHERE cw.controllerId = ?`
-    return await db.query(query, [userId])
-  }
-  
-  return await db.query(query)
+  if (!userId || !userRole) throw new Error('משתמש לא מזוהה')
+  return await wardsModel.findAllWithDetails(userId, userRole)
 }
 
-/**
- * יוצר אשל"א חדש בכל 5 הטבלאות
- */
 const createWard = async (idAshla, firstName, lastName, caseNumber) => {
+  if (!idAshla) throw new Error('מספר תעודת זהות חובה')
+  if (!firstName || !lastName) throw new Error('שם פרטי ושם משפחה חובה')
+  
   const conn = await db.beginTransaction()
   
   try {
@@ -63,9 +45,6 @@ const createWard = async (idAshla, firstName, lastName, caseNumber) => {
   }
 }
 
-/**
- * מוחק אשל"א (CASCADE)
- */
 const deleteWard = async (id) => {
   await wardsBaseService.remove(id)
 }

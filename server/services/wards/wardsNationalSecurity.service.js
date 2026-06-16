@@ -1,21 +1,18 @@
-const db = require('../../dal/database')
+const wardsNationalSecurityModel = require('../../models/wards/wardsNationalSecurity.model')
 
 const getById = async (idAshla) => {
-  return await db.queryOne('SELECT * FROM wards_national_security WHERE id_ashla = ?', [idAshla])
+  return await wardsNationalSecurityModel.findById(idAshla)
 }
 
 const create = async (idAshla, data = {}) => {
-  await db.execute(
-    'INSERT INTO wards_national_security (id_ashla, brunch_care, allowances_type, allowances_amount) VALUES (?, ?, ?, 0)',
-    [idAshla, data.branchCare || 'לא צוין', data.allowancesType || 'לא צוין']
-  )
+  await wardsNationalSecurityModel.insert(idAshla, data)
 }
 
 const update = async (idAshla, data) => {
-  await db.execute(
-    'UPDATE wards_national_security SET brunch_care=?, allowances_type=?, allowances_amount=? WHERE id_ashla=?',
-    [data.branchCare, data.allowancesType, data.allowancesAmount || null, idAshla]
-  )
+  const existing = await wardsNationalSecurityModel.findById(idAshla)
+  if (!existing) throw new Error('פרטי ביטוח לאומי לא נמצאו')
+  
+  await wardsNationalSecurityModel.updateById(idAshla, data)
 }
 
 module.exports = { getById, create, update }

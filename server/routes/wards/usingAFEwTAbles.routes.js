@@ -1,9 +1,8 @@
 const router = require('express').Router()
 const auth = require('../../middleware/auth.middleware')
 const admin = require('../../middleware/role.middleware')
-const { getAll, create, remove } = require('../../controllers/wards')
+const { getAll, create, remove } = require('../../controllers/wards/usingAFEwTAbles.controller')
 
-// נתיבים ראשיים - מקבילים ל-service
 router.get('/',      auth, getAll)        // getAllWards
 router.post('/',     auth, admin, create) // createWard
 router.delete('/:id', auth, admin, remove) // deleteWard

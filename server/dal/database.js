@@ -6,104 +6,41 @@ const pool = require('../config/db.config')
  */
 
 class Database {
-  /**
-   * מבצע SELECT query
-   * @param {string} query - שאילתת SQL
-   * @param {array} params - פרמטרים לשאילתה
-   * @returns {array} תוצאות השאילתה
-   */
+  // שאילתת SELECT - מחזיר מערך של שורות
   async query(query, params = []) {
-    try {
-      const [rows] = await pool.query(query, params)
-      return rows
-    } catch (error) {
-      console.error('Database query error:', error.message)
-      throw error
-    }
+    const [rows] = await pool.query(query, params)
+    return rows
   }
 
-  /**
-   * מבצע INSERT/UPDATE/DELETE query
-   * @param {string} query - שאילתת SQL
-   * @param {array} params - פרמטרים לשאילתה
-   * @returns {object} תוצאת הפעולה (affectedRows, insertId וכו')
-   */
-  async execute(query, params = []) {
-    try {
-      const [result] = await pool.query(query, params)
-      return result
-    } catch (error) {
-      console.error('Database execute error:', error.message)
-      throw error
-    }
-  }
-
-  /**
-   * מבצע SELECT query ומחזיר שורה בודדת
-   * @param {string} query - שאילתת SQL
-   * @param {array} params - פרמטרים לשאילתה
-   * @returns {object|null} שורה אחת או null
-   */
+  // שאילתת SELECT - מחזיר שורה אחת בלבד
   async queryOne(query, params = []) {
-    try {
-      const [[row]] = await pool.query(query, params)
-      return row || null
-    } catch (error) {
-      console.error('Database queryOne error:', error.message)
-      throw error
-    }
+    const [rows] = await pool.query(query, params)
+    return rows[0] || null
   }
 
-  /**
-   * מתחיל transaction
-   * @returns {Connection} connection object
-   */
+  // שאילתות INSERT/UPDATE/DELETE
+  async execute(query, params = []) {
+    const [result] = await pool.query(query, params)
+    return result
+  }
+
+  // טרנזקציה - התחלה
   async beginTransaction() {
     const connection = await pool.getConnection()
     await connection.beginTransaction()
     return connection
   }
 
-  /**
-   * מבצע commit ל-transaction
-   * @param {Connection} connection
-   */
+  // טרנזקציה - אישור
   async commit(connection) {
     await connection.commit()
     connection.release()
   }
 
-  /**
-   * מבצע rollback ל-transaction
-   * @param {Connection} connection
-   */
+  // טרנזקציה - ביטול
   async rollback(connection) {
     await connection.rollback()
     connection.release()
-  }
-
-  /**
-   * מבצע query בתוך transaction
-   * @param {Connection} connection
-   * @param {string} query
-   * @param {array} params
-   * @returns {array} rows
-   */
-  async transactionQuery(connection, query, params = []) {
-    const [rows] = await connection.query(query, params)
-    return rows
-  }
-
-  /**
-   * מבצע execute בתוך transaction
-   * @param {Connection} connection
-   * @param {string} query
-   * @param {array} params
-   * @returns {object} result
-   */
-  async transactionExecute(connection, query, params = []) {
-    const [result] = await connection.query(query, params)
-    return result
   }
 }
 

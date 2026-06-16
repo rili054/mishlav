@@ -1,36 +1,40 @@
-const db = require('../../dal/database')
+const wardsBaseModel = require('../../models/wards/wardsBase.model')
 
 /**
- * שכבת גישה לטבלת wards_base
- * מכילה מידע בסיסי על האשל"א: שם, ת.ז., מס' תיק
+ * Services Layer - שכבת הלוגיקה העסקית
+ * כאן קורים החישובים, בדיקות ותנאים
+ * השירות קורא ל-Model לביצוע שאילתות
  */
 
 const getById = async (id) => {
-  return await db.queryOne('SELECT * FROM wards_base WHERE id_ashla = ?', [id])
+  return await wardsBaseModel.findById(id)
 }
 
 const create = async (idAshla, firstName, lastName, caseNumber = 0) => {
+  // בדיקת תקינות - לוגיקה עסקית
   if (!idAshla) throw new Error('מספר תעודת זהות חובה')
+  if (!firstName || !lastName) throw new Error('שם פרטי ושם משפחה חובה')
   
-  await db.execute(
-    'INSERT INTO wards_base (id_ashla, first_name, last_name, case_number) VALUES (?, ?, ?, ?)',
-    [idAshla, firstName, lastName, caseNumber]
-  )
-  
-  return await getById(idAshla)
+  // קריאה ל-Model לביצוע השאילתה
+  return await wardsBaseModel.insert(idAshla, firstName, lastName, caseNumber)
 }
 
 const update = async (id, data) => {
-  await db.execute(
-    'UPDATE wards_base SET first_name=?, last_name=?, case_number=?, birth_date=?, status=? WHERE id_ashla=?',
-    [data.firstName, data.lastName, data.caseNumber, data.birthDate || null, data.status, id]
-  )
+  // בדיקת קיום - לוגיקה עסקית
+  const existing = await wardsBaseModel.findById(id)
+  if (!existing) throw new Error('אשל"א לא נמצא')
   
-  return await getById(id)
+  // קריאה ל-Model לביצוע השאילתה
+  return await wardsBaseModel.updateById(id, data)
 }
 
 const remove = async (id) => {
-  await db.execute('DELETE FROM wards_base WHERE id_ashla = ?', [id])
+  // בדיקת קיום - לוגיקה עסקית
+  const existing = await wardsBaseModel.findById(id)
+  if (!existing) throw new Error('אשל"א לא נמצא')
+  
+  // קריאה ל-Model לביצוע השאילתה
+  await wardsBaseModel.deleteById(id)
 }
 
 module.exports = { getById, create, update, remove }

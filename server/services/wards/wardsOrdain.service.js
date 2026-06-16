@@ -1,21 +1,18 @@
-const db = require('../../dal/database')
+const wardsOrdainModel = require('../../models/wards/wardsOrdain.model')
 
 const getById = async (idAshla) => {
-  return await db.queryOne('SELECT * FROM wardsֹֹֹֹֹ_ordain WHERE id_ashla = ?', [idAshla])
+  return await wardsOrdainModel.findById(idAshla)
 }
 
 const create = async (idAshla, data = {}) => {
-  await db.execute(
-    'INSERT INTO wardsֹֹֹֹֹ_ordain (id_ashla, ordain_date, type_ordain, is_temporary, Inspector, attorney, court_case) VALUES (?, NOW(), ?, FALSE, ?, ?, ?)',
-    [idAshla, data.typeOrdain || 'לא צוין', data.inspector || 'לא צוין', data.attorney || 'לא צוין', data.courtCase || 'לא צוין']
-  )
+  await wardsOrdainModel.insert(idAshla, data)
 }
 
 const update = async (idAshla, data) => {
-  await db.execute(
-    'UPDATE wardsֹֹֹֹֹ_ordain SET ordain_date=?, type_ordain=?, is_temporary=?, Inspector=?, attorney=?, court_case=? WHERE id_ashla=?',
-    [data.ordainDate || null, data.typeOrdain, data.isTemporary || false, data.inspector, data.attorney, data.courtCase, idAshla]
-  )
+  const existing = await wardsOrdainModel.findById(idAshla)
+  if (!existing) throw new Error('פרטי אפוטרופסות לא נמצאו')
+  
+  await wardsOrdainModel.updateById(idAshla, data)
 }
 
 module.exports = { getById, create, update }

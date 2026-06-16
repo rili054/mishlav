@@ -1,21 +1,18 @@
-const db = require('../../dal/database')
+const wardsBankModel = require('../../models/wards/wardsBank.model')
 
 const getById = async (idAshla) => {
-  return await db.queryOne('SELECT * FROM wards_bank_acount WHERE id_ashla = ?', [idAshla])
+  return await wardsBankModel.findById(idAshla)
 }
 
 const create = async (idAshla, data = {}) => {
-  await db.execute(
-    'INSERT INTO wards_bank_acount (id_ashla, bank_name, branch, account_number, Balance_day_appointment) VALUES (?, ?, 0, ?, 0)',
-    [idAshla, data.bankName || 'לא צוין', data.accountNumber || 'לא צוין']
-  )
+  await wardsBankModel.insert(idAshla, data)
 }
 
 const update = async (idAshla, data) => {
-  await db.execute(
-    'UPDATE wards_bank_acount SET bank_name=?, branch=?, account_number=?, Balance_day_appointment=? WHERE id_ashla=?',
-    [data.bankName, data.branchNumber || null, data.accountNumber, data.balanceDayAppointment || null, idAshla]
-  )
+  const existing = await wardsBankModel.findById(idAshla)
+  if (!existing) throw new Error('פרטי בנק לא נמצאו')
+  
+  await wardsBankModel.updateById(idAshla, data)
 }
 
 module.exports = { getById, create, update }

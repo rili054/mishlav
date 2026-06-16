@@ -1,22 +1,18 @@
 const bcrypt = require('bcrypt')
-const db = require('../dal/database')
+const authModel = require('../models/auth.model')
 const { signToken } = require('../config/jwt.config')
 
 const authenticateUser = async (email, password) => {
-  const user = await db.queryOne(
-    `SELECT u.*, pt.hash_password AS hash
-     FROM users u
-     LEFT JOIN password_table pt ON u.id = pt.user_id
-     WHERE u.email = ?`,
-    [email]
-  )
-  
+  // בדיקת קיום משתמש - לוגיקה עסקית
+  const user = await authModel.findUserByEmail(email)
   if (!user) throw new Error('משתמש לא נמצא')
   if (!user.hash) throw new Error('סיסמה לא נמצאה')
   
+  // בדיקת סיסמה - לוגיקה עסקית
   const valid = await bcrypt.compare(password, user.hash)
   if (!valid) throw new Error('סיסמה שגויה')
   
+  // יצירת טוקן - לוגיקה עסקית
   const token = signToken({ id: user.id, role: user.role, name: user.name })
   return {
     token,
@@ -25,7 +21,7 @@ const authenticateUser = async (email, password) => {
 }
 
 const getUserById = async (userId) => {
-  const user = await db.queryOne('SELECT id, name, email, role FROM users WHERE id = ?', [userId])
+  const user = await authModel.findUserById(userId)
   if (!user) throw new Error('משתמש לא נמצא')
   return user
 }
