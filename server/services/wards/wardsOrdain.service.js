@@ -15,4 +15,8 @@ const update = async (idAshla, data) => {
   await wardsOrdainModel.updateById(idAshla, data)
 }
 
-module.exports = { getById, create, update }
+const remove = async (idAshla) => {
+  await wardsOrdainModel.deleteById(idAshla)
+}
+
+module.exports = { getById, create, update, remove }

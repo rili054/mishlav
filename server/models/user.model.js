@@ -1,7 +1,7 @@
 const db = require('../dal/database')
 
 const findAll = async () => {
-  return await db.query('SELECT id, name, email, role, created_at FROM users')
+  return await db.query('SELECT id, name, email, role, custom_role_id, created_at FROM users')
 }
 
 const findById = async (userId) => {
@@ -19,10 +19,10 @@ const findWithPassword = async (userId) => {
   )
 }
 
-const insert = async (id, name, email, role) => {
+const insert = async (id, name, email, role, custom_role_id) => {
   await db.execute(
-    'INSERT INTO users (id, name, email, role) VALUES (?, ?, ?, ?)',
-    [id, name, email, role]
+    'INSERT INTO users (id, name, email, role, custom_role_id) VALUES (?, ?, ?, ?, ?)',
+    [id, name, email, role, custom_role_id || null]
   )
 }
 
@@ -42,6 +42,20 @@ const deleteById = async (userId) => {
   await db.execute('DELETE FROM users WHERE id = ?', [userId])
 }
 
+const findAccountingOrAdmin = async () => {
+  const accounting = await db.queryOne(
+    `SELECT u.id, u.name FROM users u
+     JOIN roles r ON u.custom_role_id = r.id
+     WHERE r.name LIKE '%חשבונאות%' OR r.name LIKE '%accounting%' LIMIT 1`
+  )
+  if (accounting) return accounting
+  return await db.queryOne("SELECT id, name FROM users WHERE role = 'admin' LIMIT 1")
+}
+
+const findByName = async (name) => {
+  return await db.queryOne('SELECT id, name FROM users WHERE name = ?', [name])
+}
+
 module.exports = { 
   findAll, 
   findById, 
@@ -51,5 +65,7 @@ module.exports = {
   insertPassword,
   updateById, 
   updatePassword,
-  deleteById 
+  deleteById ,
+  findAccountingOrAdmin,
+  findByName
 }

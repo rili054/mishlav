@@ -1,16 +1,11 @@
-const wardsModel = require('../../models/wards/usingAFEwTAbles.model')
+const wardsModel = require('../../models/wards/usingAFewTables.model')
 const wardsBaseService = require('./wardsBase.service')
 const wardsLivingService = require('./wardsLiving.service')
 const wardsOrdainService = require('./wardsOrdain.service')
 const wardsBankService = require('./wardsBank.service')
 const wardsNationalSecurityService = require('./wardsNationalSecurity.service')
+const controllerWardsService = require('./controllerWards.service')  // ← הוסיפי את השורה הזו
 const db = require('../../dal/database')
-
-/**
- * Services Layer - לוגיקה עסקית מרכזית לאשל"ות
- * כאן מתבצעים חישובים, טרנזקציות, בדיקות הרשאות
- */
-
 const getAllWards = async (userId, userRole) => {
   if (!userId || !userRole) throw new Error('משתמש לא מזוהה')
   return await wardsModel.findAllWithDetails(userId, userRole)
@@ -46,8 +41,14 @@ const createWard = async (idAshla, firstName, lastName, caseNumber) => {
 }
 
 const deleteWard = async (id) => {
+  await wardsNationalSecurityService.remove(id)
+  await wardsBankService.remove(id)
+  await wardsOrdainService.remove(id)
+  await wardsLivingService.remove(id)
+  await controllerWardsService.removeByWardId(id)
   await wardsBaseService.remove(id)
 }
+
 
 module.exports = { 
   getAllWards, 

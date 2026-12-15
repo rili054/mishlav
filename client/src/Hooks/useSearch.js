@@ -5,7 +5,7 @@ export function useSearch(items, keys) {
 
   const filtered = query
     ? items.filter(item =>
-        keys.some(key => item[key]?.toLowerCase().includes(query.toLowerCase()))
+        keys.some(key => String(item[key] ?? '').toLowerCase().includes(query.toLowerCase()))
       )
     : items
 

@@ -12,7 +12,7 @@ export function useWards() {
 
   const add = async (data) => {
     try { return await ctx.addWard(data) }
-    catch { showToast('שגיאה בהוספת אשל"א', 'error') }
+    catch (err) { showToast('שגיאה בהוספת אשל"א', 'error'); throw err }
   }
 
   const update = async (id, data) => {

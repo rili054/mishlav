@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { useAuth } from '../../Hooks/useAuth'
 import PersonalDetails from './tabs/PersonalDetails'
 import Residence from './tabs/Residence'
@@ -30,23 +30,52 @@ const TABS = [
 export default function WardCard({ wardId }) {
   const { user } = useAuth()
   const [activeTab, setActiveTab] = useState('personal')
-  
-  const visibleTabs = TABS.filter(t => t.roles.includes(user?.role))
+  const [isMobile, setIsMobile] = useState(window.innerWidth <= 600)
+  const [customTabPerms, setCustomTabPerms] = useState(null)
+
+  useEffect(() => {
+    if (user?.custom_role_id) {
+      import('axios').then(({ default: axios }) =>
+        axios.get('/api/roles/my').then(r => setCustomTabPerms(r.data?.tab_permissions || null))
+      )
+    }
+  }, [user?.custom_role_id])
+
+  const visibleTabs = TABS.filter(t => {
+    if (user?.role === 'admin') return true
+    if (customTabPerms) return customTabPerms.includes(t.key)
+    return t.roles.includes(user?.role)
+  })
   const ActiveComponent = visibleTabs.find(t => t.key === activeTab)?.Component || visibleTabs[0]?.Component
+  const activeTabLabel = visibleTabs.find(t => t.key === activeTab)?.label || ''
 
   return (
     <div className={styles.card}>
-      <div className={styles.tabBar}>
-        {visibleTabs.map(t => (
-          <button
-            key={t.key}
-            className={`${styles.tab} ${activeTab === t.key ? styles.activeTab : ''}`}
-            onClick={() => setActiveTab(t.key)}
+      {isMobile ? (
+        <div className={styles.mobileDropdown}>
+          <select 
+            value={activeTab} 
+            onChange={(e) => setActiveTab(e.target.value)}
+            className={styles.tabSelect}
           >
-            {t.label}
-          </button>
-        ))}
-      </div>
+            {visibleTabs.map(t => (
+              <option key={t.key} value={t.key}>{t.label}</option>
+            ))}
+          </select>
+        </div>
+      ) : (
+        <div className={styles.tabBar}>
+          {visibleTabs.map(t => (
+            <button
+              key={t.key}
+              className={`${styles.tab} ${activeTab === t.key ? styles.activeTab : ''}`}
+              onClick={() => setActiveTab(t.key)}
+            >
+              {t.label}
+            </button>
+          ))}
+        </div>
+      )}
       <div className={styles.tabContent}>
         <ActiveComponent wardId={wardId} />
       </div>

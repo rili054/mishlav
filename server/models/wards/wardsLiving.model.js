@@ -24,4 +24,8 @@ const updateById = async (idAshla, data) => {
   )
 }
 
-module.exports = { findById, insert, updateById }
+const deleteById = async (idAshla) => {
+  await db.execute('DELETE FROM wards_living WHERE id_ashla = ?', [idAshla])
+}
+
+module.exports = { findById, insert, updateById, deleteById }

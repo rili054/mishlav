@@ -7,13 +7,16 @@ export default function ReceiptUpload({ visitId }) {
   const { showToast } = useToast()
 
   const upload = async (e) => {
-    const file = e.target.files[0]
-    if (!file) return
+    const files = Array.from(e.target.files)
+    if (!files.length) return
+    if (files.length > 5) { showToast('ניתן לצרף עד 5 קבצים', 'error'); e.target.value = ''; return }
+    const tooBig = files.find(f => f.size > 2 * 1024 * 1024)
+    if (tooBig) { showToast('כל קובץ חייב להיות עד 2MB', 'error'); e.target.value = ''; return }
     const fd = new FormData()
-    fd.append('receipt', file)
-    fd.append('visitId', visitId)
+    files.forEach(f => fd.append('receipts', f))
+    fd.append('wardId', visitId)
     try {
-      await axios.post('/api/visits/receipt', fd, { headers: { 'Content-Type': 'multipart/form-data' } })
+      await axios.post('/api/visits', fd, { withCredentials: true, headers: { 'Content-Type': 'multipart/form-data' } })
       showToast('קבלה הועלתה')
     } catch {
       showToast('שגיאה בהעלאת קבלה', 'error')
@@ -23,7 +26,7 @@ export default function ReceiptUpload({ visitId }) {
   return (
     <div>
       <label>העלאת קבלה</label>
-      <input type="file" ref={ref} accept="image/*,.pdf" onChange={upload} />
+      <input type="file" ref={ref} accept="image/*,.pdf" multiple onChange={upload} />
     </div>
   )
 }

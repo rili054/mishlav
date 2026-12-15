@@ -2,3 +2,11 @@
   min-height: 100vh; display: flex; align-items: center;
   justify-content: center; background: #f0f4ff;
 }
+
+@media (max-width: 600px) {
+  .page {
+    padding: 1rem;
+    align-items: flex-start;
+    padding-top: 2rem;
+  }
+}

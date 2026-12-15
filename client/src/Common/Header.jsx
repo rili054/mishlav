@@ -23,7 +23,7 @@ export default function Header() {
           <>
             <Link to="/wards">אשל"ות</Link>
             <Link to="/visits">ביקורים</Link>
-            {isAdmin && <Link to="/admin">ניהול</Link>}
+            {isAdmin && <Link to="/admin">דשבורד</Link>}
             <span className={styles.userName}>👤 {user.name}</span>
             <button className={styles.logoutBtn} onClick={handleLogout}>יציאה</button>
           </>

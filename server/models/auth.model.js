@@ -11,7 +11,7 @@ const findUserByEmail = async (email) => {
 }
 
 const findUserById = async (userId) => {
-  return await db.queryOne('SELECT id, name, email, role FROM users WHERE id = ?', [userId])
+  return await db.queryOne('SELECT id, name, email, role, custom_role_id FROM users WHERE id = ?', [userId])
 }
 
 module.exports = { findUserByEmail, findUserById }

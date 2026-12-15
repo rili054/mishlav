@@ -8,3 +8,79 @@
 .table tr:last-child td { border-bottom: none; }
 .table tr:hover td { background: #f9fafb; }
 .table a { color: #2563eb; font-weight: 500; }
+
+.wardCardModal {
+  min-width: min(80vw, 900px);
+  max-height: 75vh;
+  overflow-y: auto;
+}
+
+@media (max-width: 600px) {
+  .page { 
+    padding: 0.35rem;
+    width: 100%;
+  }
+  
+  .toolbar { 
+    flex-direction: column; 
+    align-items: stretch; 
+    gap: 0.5rem; 
+    margin-bottom: 0.5rem;
+    background: white;
+    padding: 0.6rem;
+    border-radius: 6px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+  }
+  
+  .toolbar h1 { 
+    font-size: 1.1rem; 
+    text-align: center;
+    margin: 0;
+    color: #f57812;
+    font-weight: 700;
+  }
+  
+  .right { 
+    flex-direction: column; 
+    gap: 0.4rem; 
+  }
+  
+  .table { 
+    display: block; 
+    overflow-x: auto;
+    font-size: 0.8rem;
+    -webkit-overflow-scrolling: touch;
+    width: 100%;
+    
+  }
+  
+  .table th { 
+    padding: 0.5rem 0.3rem; 
+    font-size: 0.8rem;
+    width: auto;
+  }
+  
+  .table td { 
+    padding: 0.5rem 0.3rem; 
+    font-size: 0.8rem;
+    white-space-collapse:inherit;
+    width: 100px;
+    text-align: center;
+  }
+  
+  .table td button {
+        white-space-collapse:preserve;
+
+    padding: 0.3rem 0.5rem;
+    font-size: 0.8rem;
+    width: auto;
+    min-width: 35px;
+    display: inline-block;
+  }
+  
+  .table a {
+    font-size: 0.85rem;
+    text-decoration: underline;
+    margin-right: 0.3rem;
+  }
+}

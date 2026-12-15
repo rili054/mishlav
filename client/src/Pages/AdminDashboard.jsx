@@ -6,7 +6,10 @@ export default function AdminDashboard() {
   const [stats, setStats] = useState(null)
 
   useEffect(() => {
-    axios.get('/api/admin/stats').then(r => setStats(r.data)).catch(() => {})
+    const fetch = () => axios.get('/api/dashboard/stats').then(r => setStats(r.data)).catch(() => {})
+    fetch()
+    const interval = setInterval(fetch, 30000)
+    return () => clearInterval(interval)
   }, [])
 
   const cards = [
@@ -18,7 +21,7 @@ export default function AdminDashboard() {
 
   return (
     <div className={styles.page}>
-      <h1>לוח ניהול</h1>
+      <h1>dashbourd</h1>
       <div className={styles.grid}>
         {cards.map(c => (
           <div key={c.label} className={styles.card}>

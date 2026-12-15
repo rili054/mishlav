@@ -24,11 +24,11 @@ export default function HomePage() {
           </p>
         </section>
 
-        <section className={styles.section}>
+        {/* <section className={styles.section}>
           <h2>תרומות</h2>
           <p>תרומתך תסייע לנו להמשיך בפעילותנו החשובה.</p>
           <button className="btn-primary">לתרומה</button>
-        </section>
+        </section> */}
       </main>
       <Footer />
     </div>

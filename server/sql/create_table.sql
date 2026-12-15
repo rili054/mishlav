@@ -142,7 +142,32 @@ CREATE TABLE IF NOT EXISTS ward_assignments (
     UNIQUE KEY unique_active_assignment (wardId, controllerId)
 );
 
--- Insert default admin user (password is 'admin123' hashed with bcrypt)
+CREATE TABLE chat_conversations (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE chat_participants (
+  conversation_id INT NOT NULL,
+  user_id INT NOT NULL,
+  PRIMARY KEY (conversation_id, user_id),
+  FOREIGN KEY (conversation_id) REFERENCES chat_conversations(id) ON DELETE CASCADE,
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+CREATE TABLE chat_messages (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  conversation_id INT NOT NULL,
+  sender_id INT NOT NULL,
+  content TEXT NOT NULL,
+  is_read BOOLEAN DEFAULT FALSE,
+  needs_followup BOOLEAN DEFAULT FALSE,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (conversation_id) REFERENCES chat_conversations(id) ON DELETE CASCADE,
+  FOREIGN KEY (sender_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+-- Insert default admin user (password is 'Admin1234' hashed with bcrypt)
 -- INSERT INTO users (name, email, role) VALUES 
 -- ('מנהל ראשי', 'admin@guardian.org', 'admin')
 -- ON DUPLICATE KEY UPDATE id = id;

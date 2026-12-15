@@ -1,8 +1,8 @@
-const adminService = require('../services/admin.service')
+const dashboardService = require('../services/dashboard.service')
 
 const getStats = async (req, res, next) => {
   try {
-    const stats = await adminService.getAdminStats()
+    const stats = await dashboardService.getDashboardStats()
     res.json(stats)
   } catch (err) { next(err) }
 }

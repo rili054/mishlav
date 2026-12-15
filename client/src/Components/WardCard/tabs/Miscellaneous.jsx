@@ -40,7 +40,7 @@ export default function Miscellaneous({ wardId }) {
   return (
     <>
       <div className="tab-grid">
-        {[['religion', 'דת'], ['nationality', 'לאום'], ['languages', 'שפות'], ['hobbies', 'תחביבים']].map(([key, label]) => (
+        {[ ['languages', 'שפות'], ['hobbies', 'תחביבים']].map(([key, label]) => (
           <div className="form-group" key={key}>
             <label>{label}</label>
             <input type="text" name={key} value={ward[key] || ''} onChange={handleChange} />

@@ -1,8 +1,5 @@
 const db = require('../../dal/database')
 
-/**
- * Ward Model - שאילתות מורכבות עם JOIN
- */
 
 const findAllWithDetails = async (userId, userRole) => {
   let query = `

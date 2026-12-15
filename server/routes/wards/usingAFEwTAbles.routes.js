@@ -1,7 +1,7 @@
 const router = require('express').Router()
 const auth = require('../../middleware/auth.middleware')
 const admin = require('../../middleware/role.middleware')
-const { getAll, create, remove } = require('../../controllers/wards/usingAFEwTAbles.controller')
+const { getAll, create, remove } = require('../../controllers/wards/usingAFewTAbles.controller')
 
 router.get('/',      auth, getAll)        // getAllWards
 router.post('/',     auth, admin, create) // createWard

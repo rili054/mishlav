@@ -43,3 +43,43 @@ input, select, textarea {
 
 label { display: block; margin-bottom: 0.25rem; font-weight: 600; font-size: 0.9rem; }
 .form-group { margin-bottom: 1rem; }
+
+/* Mobile Responsive - עד 600px */
+@media (max-width: 600px) {
+  body {
+    font-size: 15px;
+  }
+  
+  .container {
+    padding: 0;
+  }
+  
+  button {
+    padding: 0.65rem 1rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    width: 100%;
+  }
+  
+  input, select, textarea {
+    font-size: 16px;
+    padding: 0.65rem;
+    border: 1.5px solid #d1d5db;
+  }
+  
+  input:focus, select:focus, textarea:focus {
+    border-color: #f57812;
+    outline: none;
+  }
+  
+  label {
+    font-size: 0.9rem;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+    color: #1e3a5f;
+  }
+  
+  .form-group {
+    margin-bottom: 0.85rem;
+  }
+}

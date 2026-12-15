@@ -31,4 +31,8 @@ const deleteByIds = async (controllerId, wardId) => {
   )
 }
 
-module.exports = { findAllByWardId, findExisting, insert, deleteByIds }
+const deleteByWardId = async (wardId) => {
+  await db.execute('DELETE FROM controller_wards WHERE wardId = ?', [wardId])
+}
+
+module.exports = { findAllByWardId, findExisting, insert, deleteByIds, deleteByWardId }

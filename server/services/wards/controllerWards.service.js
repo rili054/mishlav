@@ -18,4 +18,8 @@ const unassign = async (wardId, controllerId) => {
   await controllerWardsModel.deleteByIds(controllerId, wardId)
 }
 
-module.exports = { getAllByWardId, assign, unassign }
+const removeByWardId = async (wardId) => {
+  await controllerWardsModel.deleteByWardId(wardId)
+}
+
+module.exports = { getAllByWardId, assign, unassign, removeByWardId }

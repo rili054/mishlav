@@ -1,0 +1,17 @@
+.appLayout {
+  display: flex;
+}
+
+.mainContent {
+  flex: 1;
+}
+
+@media (max-width: 600px) {
+  .appLayout {
+    display: block;
+  }
+  
+  .mainContent {
+    width: 100%;
+  }
+}

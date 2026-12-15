@@ -43,8 +43,9 @@ export default function Residence({ wardId }) {
   }
 
   const fields = [
-    ['type_residence', 'סוג מגורים', 'select', ['דירה פרטית','דיור בקהילה', 'בית אבות', 'דיור מוגן', 'אשפוז']],
-    ['name_institution', 'שם המוסד'], ['address', 'כתובת'], ['city', 'עיר']
+    ['type_residence', 'סוג מגורים', 'select', ['דירה פרטית','דיור בקהילה', 'בית אבות', 'דיור מוגן', 'מוסד']],
+    ...(ward.type_residence !== 'דירה פרטית' ? [['name_institution', 'שם המוסד']] : []),
+    ['address', 'כתובת'], ['city', 'עיר']
   ]
   
   return (

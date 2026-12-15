@@ -3,6 +3,7 @@ import Header from '../Common/Header'
 import Sidebar from '../Common/Sidebar'
 import ProtectedRoute from './ProtectedRoute'
 import AdminRoute from './AdminRoute'
+import styles from './AppRouter.module.css'
 
 import HomePage from '../Pages/HomePage'
 import LoginPage from '../Pages/LoginPage'
@@ -12,18 +13,20 @@ import WardProfilePage from '../Pages/WardProfilePage'
 import VisitsPage from '../Pages/VisitsPage'
 import AdminDashboard from '../Pages/AdminDashboard'
 import UsersManagement from '../Pages/UsersManagement'
+import RolesManagement from '../Pages/RolesManagement'
 import NotFoundPage from '../Pages/NotFoundPage'
 import ForbiddenPage from '../Pages/ForbiddenPage'
 import { useAuth } from '../Hooks/useAuth'
 
 function AppLayout({ children }) {
   const { user } = useAuth()
+  console.log('AppLayout user:', user)
   return (
     <>
       <Header />
-      <div style={{ display: 'flex' }}>
+      <div className={styles.appLayout}>
         {user && <Sidebar />}
-        <main style={{ flex: 1 }}>{children}</main>
+        <main className={styles.mainContent}>{children}</main>
       </div>
     </>
   )
@@ -65,6 +68,11 @@ export default function AppRouter() {
         <Route path="/admin/users" element={
           <AdminRoute>
             <AppLayout><UsersManagement /></AppLayout>
+          </AdminRoute>
+        } />
+        <Route path="/admin/roles" element={
+          <AdminRoute>
+            <AppLayout><RolesManagement /></AppLayout>
           </AdminRoute>
         } />
 

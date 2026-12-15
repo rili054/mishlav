@@ -1,8 +1,11 @@
 import styles from '../../styles/components/VisitItem.module.css'
 
 export default function VisitItem({ visit }) {
-  const receiptFullUrl = visit.receiptUrl ? `http://localhost:5000${visit.receiptUrl}` : null
-  
+  const BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000'
+  const receiptUrls = visit.receiptUrl
+    ? visit.receiptUrl.split(',').map(f => `${BASE_URL}/uploads/receipts/${f}`)
+    : []
+
   return (
     <div className={styles.item}>
       <div className={styles.header}>
@@ -10,11 +13,11 @@ export default function VisitItem({ visit }) {
         <span className={styles.controller}>👤 {visit.controllerName}</span>
       </div>
       <p className={styles.notes}>{visit.notes}</p>
-      {receiptFullUrl && (
-        <a href={receiptFullUrl} target="_blank" rel="noreferrer" className={styles.receipt}>
-          🧾 צפה בקבלה
+      {receiptUrls.map((url, i) => (
+        <a key={i} href={url} target="_blank" rel="noreferrer" className={styles.receipt}>
+          🧾 קבלה {receiptUrls.length > 1 ? i + 1 : ''}
         </a>
-      )}
+      ))}
     </div>
   )
 }

@@ -1,0 +1,24 @@
+alter table visits add  visit_duration  varchar(255);
+alter table visits add compatible boolean;
+alter table visits add compatible_other varchar(255);
+alter table visits add who_updated varchar(255);
+alter table visits add ward_presence boolean;
+alter table visits add more_care_presence varchar(255);
+alter table visits add got_money boolean;
+alter table visits add money_amount decimal(15,2);
+alter table visits add cleanliness boolean;
+alter table visits add cleanliness_other varchar(255);
+alter table visits add clothing_condition boolean;
+alter table visits add clothing_condition_missing boolean;
+alter table visits add clothing_name varchar(255);
+alter table visits add clothing_name_missing varchar(255);
+alter table visits add clothing_quantity varchar(255);
+alter table visits add clothing_quantity_missing varchar(255);
+alter table visits add deodorant boolean;
+alter table visits add perfume boolean;
+alter table visits add shampoo boolean;
+alter table visits add soap boolean;
+alter table visits add hairbrush boolean;
+alter table visits add comb boolean;
+alter table visits
+RENAME COLUMN notes to tasks;

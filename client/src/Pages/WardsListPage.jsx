@@ -8,18 +8,20 @@ import SearchBar from '../Components/UI/SearchBar'
 import ConfirmDialog from '../Components/UI/ConfirmDialog'
 import GenericModal from '../Components/UI/GenericModal'
 import LoadingSpinner from '../Components/UI/LoadingSpinner'
+import WardCard from '../Components/WardCard/WardCard'
 import styles from '../styles/pages/WardsListPage.module.css'
 
 export default function WardsListPage() {
   const { wards, add, remove } = useWards()
   const { isAdmin } = useAuth()
   const { validateIsraeliId } = useIdValidation()
-  const { query, setQuery, filtered } = useSearch(wards, ['firstName', 'lastName', 'idNumber'])
+  const { query, setQuery, filtered } = useSearch(wards, ['firstName', 'lastName', 'id'])
   const [confirmId, setConfirmId] = useState(null)
   const [confirmWard, setConfirmWard] = useState(null)
   const [showAdd, setShowAdd] = useState(false)
   const [newWard, setNewWard] = useState({ firstName: '', lastName: '', idAshla: '' })
   const [idError, setIdError] = useState('')
+  const [previewWard, setPreviewWard] = useState(null)
   const loading = !wards
 
   const handleIdChange = (value) => {
@@ -37,10 +39,12 @@ export default function WardsListPage() {
       setIdError('תעודת זהות לא תקינה')
       return
     }
-    await add(newWard)
-    setShowAdd(false)
-    setNewWard({ firstName: '', lastName: '', idAshla: '' })
-    setIdError('')
+    try {
+      await add(newWard)
+      setShowAdd(false)
+      setNewWard({ firstName: '', lastName: '', idAshla: '' })
+      setIdError('')
+    } catch { }
   }
 
   if (!wards) return <LoadingSpinner />
@@ -63,11 +67,12 @@ export default function WardsListPage() {
           {filtered.map(ward => (
             <tr key={ward.id}>
               <td><Link to={`/wards/${ward.id}`}>{ward.firstName} {ward.lastName}</Link></td>
-              <td>{ward.idNumber}</td>
+              <td>{ward.id}</td>
               <td>{ward.city || '—'}</td>
               <td>{ward.controllerName || '—'}</td>
               <td>
                 <Link to={`/wards/${ward.id}`}><button className="btn-ghost" style={{ marginLeft: '0.5rem' }}>✏️</button></Link>
+                <button className="btn-ghost" style={{ marginLeft: '0.5rem' }} onClick={() => setPreviewWard(ward)}>👁️</button>
                 {isAdmin && <button className="btn-danger" onClick={() => { setConfirmId(ward.id); setConfirmWard(ward) }}>🗑️</button>}
               </td>
             </tr>
@@ -81,6 +86,12 @@ export default function WardsListPage() {
           onConfirm={() => { remove(confirmId); setConfirmId(null); setConfirmWard(null) }}
           onCancel={() => { setConfirmId(null); setConfirmWard(null) }}
         />
+      )}
+
+      {previewWard && (
+        <GenericModal wide title={`כרטיס אשל"א - ${previewWard.firstName} ${previewWard.lastName}`} onClose={() => setPreviewWard(null)}>
+          <WardCard wardId={previewWard.id} />
+        </GenericModal>
       )}
 
       {showAdd && (
